@@ -1,0 +1,104 @@
+{
+ "stop_reason": "max_sim_time",
+ "diverged": false,
+ "sim_time_h": 12.0,
+ "wall_time_s": 4225.823684930801,
+ "server_steps": 9934,
+ "uploads": 99342,
+ "dispatches": 99362,
+ "failed": 0,
+ "discarded": 0,
+ "bytes_up_mb": 104971.115088,
+ "bytes_down_mb": 238797.4586,
+ "final": {
+  "time_s": 43200.0,
+  "time_h": 12.0,
+  "version": 9934,
+  "acc": 0.8399820923805237,
+  "loss": 1.5020856857299805,
+  "bytes_up": 104971115088,
+  "bytes_down": 238797458600,
+  "uploads": 99342,
+  "wall_s": 4225.81,
+  "val_acc": 0.8426666855812073,
+  "val_loss": 1.5941675901412964,
+  "client_acc_mean": 0.8348262818212108,
+  "client_acc_worst10": 0.6623206252811517,
+  "acc_medium": 0.8347959243227355,
+  "acc_fast": 0.8185392693553728,
+  "acc_slow": 0.8593326942661561
+ },
+ "best_acc": 0.8516360521316528,
+ "targets": {},
+ "staleness_hist": {
+  "0": 15352,
+  "1": 45321,
+  "2": 20987,
+  "3": 3728,
+  "4": 1488,
+  "5": 3118,
+  "6": 3555,
+  "7": 2544,
+  "8": 1455,
+  "9": 874,
+  "10": 468,
+  "11": 232,
+  "12": 113,
+  "13": 63,
+  "14": 21,
+  "15": 10,
+  "16": 5,
+  "17": 4,
+  "18": 1,
+  "19": 1
+ },
+ "uploads_per_class": {
+  "fast": 34227,
+  "medium": 51509,
+  "slow": 13606
+ },
+ "num_params": 6603902,
+ "model_mb": 26.415608,
+ "upload_mb_per_client": 1.056664,
+ "mode": "async",
+ "experiment": {
+  "name": "stalesync__lr0.1",
+  "group": "pilot_femnist",
+  "method": "stalesync",
+  "pilot": {
+   "method": "stalesync",
+   "trial": "lr0.1",
+   "server": {
+    "strategy": {
+     "name": "fedbuff",
+     "params": {
+      "buffer_size": 10,
+      "server_lr": 1.0,
+      "server_momentum": 0.0,
+      "staleness_form": "none"
+     }
+    },
+    "compression": {
+     "topk": 0.02,
+     "error_feedback": true,
+     "downlink": {
+      "mode": "sync",
+      "topk": 0.01
+     }
+    }
+   },
+   "lr": 0.1
+  }
+ },
+ "seed": 42,
+ "downlink": {
+  "mode": "sync",
+  "topk": 0.01,
+  "send": "union",
+  "bits": null,
+  "dispatches": 99362,
+  "dense_downloads": 100,
+  "mean_download_frac": 0.09098059333164472,
+  "mean_refresh_density": 0.010000754099621647
+ }
+}

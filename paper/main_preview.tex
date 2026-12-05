@@ -1,0 +1,56 @@
+%% Preview build only (elsarticle.cls not installed here). The submission file is main.tex.
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,multirow,makecell,array}
+\usepackage{graphicx,xcolor}
+\graphicspath{{figs/}}
+%% keep floats near their text: the paper has six figures and four tables.
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\usepackage{algorithm,algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\setlist[itemize,enumerate]{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Exp}{\mathbb{E}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\left\langle #1,\,#2\right\rangle}
+\newcommand{\Ft}{\widetilde F}
+\newcommand{\Cu}{\mathcal{C}_{u}}
+\newcommand{\Cd}{\mathcal{C}_{d}}
+\newcommand{\method}{StaleSync}
+\newcommand{\res}[1]{\textcolor{red}{#1}}
+\providecommand{\qed}{\hfill$\square$}
+\title{\bfseries Staleness-Aware Sparse Synchronisation:\\ Bidirectional Compression for Buffered Asynchronous Federated Learning}
+\author{Duy-Dong Le \and Minh-Son Dao \and Anh-Khoa Tran \and The-Bao Pham \and Tuong-Nguyen Huynh \and Thai-Thinh Dang}
+\date{Preview build}
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{abstract_body}
+\end{abstract}
+\input{sec1_intro}
+\input{sec2_related}
+\input{sec3_method}
+\input{sec4_theory}
+\input{sec5_setup}
+\input{sec6_results}
+\input{sec7_discussion}
+\input{sec8_conclusion}
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\appendix
+\input{app_proofs}
+\end{document}

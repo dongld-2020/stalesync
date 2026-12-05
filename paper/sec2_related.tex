@@ -1,0 +1,66 @@
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Buffered asynchronous FL.} FedAsync~\cite{xie2019fedasync} mixes each arriving
+update into the global model with a staleness-decayed weight; FedBuff~\cite{nguyen2022fedbuff}
+aggregates $M$ arrivals before stepping, which recovers much of the variance reduction of a
+synchronous round while keeping the pipeline full. CA2FL~\cite{wang2024ca2fl} caches each
+client's last update and uses it to calibrate the aggregate;
+FADAS~\cite{wang2024fadas} adds a delay-adaptive adaptive server optimiser;
+SEAFL~\cite{islam2025seafl} weights arrivals by staleness and by alignment with the
+global direction. All of them broadcast the dense model. Our server step is deliberately
+the plainest of these --- the uniform FedBuff average --- so that what we measure is the
+effect of the communication mechanism and not of a second aggregation heuristic.
+
+\paragraph{Uplink compression and error feedback.} Sparsification and quantisation reduce
+the upload by one to two orders of magnitude~\cite{konecny2016strategies,alistarh2017qsgd,stich2018sparsified};
+biased compressors such as top-$K$ need error feedback to converge
+~\cite{karimireddy2019ef,stich2020errorfeedback}, and the interaction of compression,
+delay and heterogeneity in the asynchronous case has been analysed
+recently~\cite{yang2025asynflc}, again for the uplink only. Our uplink is this standard
+recipe; our contribution is what happens on the other side of the link.
+
+\paragraph{Bidirectional compression.} In the synchronous setting, bidirectional schemes
+are well developed: quantised global updates~\cite{amiri2020quantizedglobal}, the
+preserved-model schemes MCM~\cite{philippenko2021mcm} and
+EF21-P~\cite{gruntkowska2022ef21p}, which are the primal ancestors of our server-side
+recursion, and recent stochastic schemes such as BiCompFL~\cite{egger2025bicompfl},
+which transmits indices into a shared random codebook. In the asynchronous setting we
+are aware of one line only: QAFeL~\cite{ortega2023qafel,ortega2024qafel}, which
+introduces exactly the hidden-state idea we build on --- server and clients share an
+approximation $\hat x$ and the server publishes a quantised $Q_s(x-\hat x)$ --- and
+proves convergence under the contraction assumption
+$\Exp\norm{x-Q(x)}^2\le(1-\delta)\norm{x}^2$. QAFeL is our main baseline. We differ in
+four ways that matter for cost. (i) It quantises; we sparsify, and we keep uplink error
+feedback, which its analysis does not use. (ii) Its published form broadcasts the refresh
+to every client at every server step, so its download does not depend on how stale a
+client is; ours bills a client for its own gap. (iii) Its byte accounting counts one
+broadcast per server step; ours charges every client's own download, which is the
+cross-device reality when there is no multicast medium. (iv) Its experiments do not model
+download time; charging it is what exposes the effect this paper is about.
+
+\paragraph{Downlink compression with absent clients.} The closest work on the specific
+difficulty of a client that has been away is DoCoFL~\cite{dorfman2023docofl}. Every $K$
+rounds the server compresses the whole model into an \emph{anchor} and keeps a queue of
+$V$ of them; a client about to participate first fetches the newest anchor in its window
+and then a compressed dense correction between that anchor and the current model. This
+bounds a client's catch-up cost by construction, which is an advantage our scheme does
+not have, and it is the right design when the arrival of a client is known in advance.
+It differs from ours in setting and in state: DoCoFL is synchronous with a notification
+window, its catch-up is two dense compressed vectors rather than the sparse set of
+coordinates that actually changed, and its server holds $V$ compressed model copies
+against our one model plus one stamp array. In the buffered asynchronous case there is
+no notification window --- a client learns it is participating when it is dispatched ---
+so an anchor queue would have to be sized for the worst gap rather than the expected one.
+GlueFL~\cite{he2023gluefl} and STC~\cite{sattler2019stc} reduce the downstream volume in
+synchronous FL through shared masks and sticky sampling; a client that skipped rounds
+still has to fetch everything that changed meanwhile, which is the quantity our stamps
+make explicit and charge once.
+
+\paragraph{Position.} The building blocks --- buffered asynchrony, top-$K$ with error
+feedback, a server-side preserved model --- all exist. What does not exist, to our
+knowledge, is a downlink mechanism whose cost is tied to each client's own staleness with
+$O(d)$ server state inside a buffered asynchronous loop, an analysis that treats the two
+memories as one object, and an evaluation of asynchronous FL in which the download is
+charged. The empirical consequence --- that uplink-only compression can make a run more
+expensive in total --- has to our knowledge not been reported.

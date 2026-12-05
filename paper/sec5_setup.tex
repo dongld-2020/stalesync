@@ -1,0 +1,69 @@
+\section{Experimental setup}
+\label{sec:exp}
+
+\subsection{Simulation}
+
+We use an event-driven discrete-event simulator in which every participation costs
+\eqref{eq:time}. Clients fall into three device classes --- fast, medium, slow --- with
+compute multipliers $1/3/10$, uplink bandwidths $10/5/1$~Mbps and population shares
+$30/50/20\%$; the downlink bandwidth is $4\times$ the uplink unless stated, and
+$\sigma=0.3$ gives log-normal compute jitter. Concurrency is $C=20$ and the buffer is
+$M=10$. Every run has the same budget of $12$ simulated hours and every method is charged
+for the bytes it actually moves in \emph{both} directions. One seed fixes the data
+partition, the device-class assignment and the client-selection stream jointly, so a
+comparison at equal seed is \emph{paired}: the methods see the same clients on the same
+devices. We report the mean and standard deviation of the paired differences, which is
+far tighter than comparing marginal means.
+
+\subsection{Tasks}
+
+CIFAR-10 with a Dirichlet$(0.1)$ partition over $100$ clients and CIFAR-100 with
+Dirichlet$(0.3)$, both with a GroupNorm ResNet-18 ($11.2$M parameters); FEMNIST with its
+natural per-writer partition ($100$ writers) and the LEAF CNN ($6.6$M parameters).
+A class-stratified, seeded validation set is held out from the training pool --- $5\,000$
+images for CIFAR, $1\,500$ samples from the union of the writers' train splits for
+FEMNIST, leaving their natural test splits untouched --- and \emph{all} hyper-parameter
+selection uses it. Test accuracy is never used for selection.
+
+\subsection{Baselines and tuning budget}
+
+Twelve baselines: FedAvg, FedProx, FedAvgM (synchronous); FedAsync, FedBuff, FedBuff-M,
+SEAFL, CA2FL, FADAS (asynchronous, dense); FedBuff with top-$K$ and error feedback
+(uplink compression); SelfDistillCore; and QAFeL (bidirectional quantisation with a
+hidden state). All share the local protocol, the device model and the budget.
+
+Hyper-parameters come from a $132$-trial pilot on CIFAR-10 under the same time model,
+with at most $16$ trials per method and a shared local learning-rate grid
+$\{0.003,0.01,0.03,0.1\}$; selection is the mean validation accuracy of the last five
+evaluations at $12$~h. A rule fixed \emph{before} the pilot extends the grid by one step
+for any method whose selected trial sits on an edge; this added $8$ trials
+(\method: $K_u=1\%$, $K_d=0.5\%$, lr $0.3$; FedBuff+top-$K$: $K=20\%$; FADAS:
+$\eta=10^{-5}$) and changed no selection, so the final configurations are interior.
+CIFAR-100 reuses the CIFAR-10 learning rates (same model family, a rule stated before the
+runs); FEMNIST changes model and batch size, so its learning rate is re-tuned with $3$
+values per method under the same protocol.
+
+\subsection{The QAFeL baseline}
+
+QAFeL~\cite{ortega2023qafel,ortega2024qafel} is the only prior bidirectional scheme for
+buffered asynchronous FL and is our main comparison, so we state our implementation
+choices explicitly. (i) \emph{Quantiser.} QAFeL's analysis assumes only the contraction
+$\Exp\norm{x-Q(x)}^2\le(1-\delta)\norm{x}^2$; its experiments use QSGD. We use a
+deterministic per-tensor uniform $b$-bit quantiser, which satisfies that assumption with
+an explicit $\delta$, because unbiased QSGD with a global $2$-norm scale is \emph{not}
+contractive for $10^6$-dimensional tensors at $4$ bits and made the hidden state diverge
+in our prototype. We select $b\in\{2,4,8\}$ in the pilot ($b=4$ wins). \res{A robustness check with bucketed QSGD at the selected configuration is pending.} (ii) \emph{Catch-up.} The published scheme broadcasts the refresh
+to all clients at every step. Because our cost model charges each client's own download,
+we implement the non-broadcast variant: a client that missed $g$ refreshes is billed for
+$g$ quantised messages, or for the dense model when $g$ exceeds the break-even
+$32/b$. (iii) \emph{Accounting.} QAFeL's reported bytes count one broadcast per server
+step; ours charge every client's own download. The second is the cross-device reality
+when there is no multicast medium, and it is applied identically to every method.
+
+\subsection{Reproducibility}
+
+The simulator, every configuration, the pilot and the analysis scripts are released.
+Correctness is checked by $117$ unit tests, by a special case --- \method\ with
+$K_u=K_d=1$ reproduces FedBuff bit-for-bit, verified on GPU --- and by the equality of
+byte counts at $K\ge50\%$, where a $4$-byte index plus a $4$-byte value costs exactly as
+much as a dense coordinate.

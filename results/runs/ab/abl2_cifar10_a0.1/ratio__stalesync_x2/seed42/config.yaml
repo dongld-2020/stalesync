@@ -1,0 +1,99 @@
+experiment:
+  name: ratio__stalesync_x2
+  group: abl2_cifar10_a0.1
+  method: stalesync
+  ablation:
+    factor: ratio
+    arm: stalesync_x2
+    method: stalesync
+seed: 42
+data:
+  dataset: cifar10
+  root: ./data
+  num_clients: 100
+  alpha: 0.1
+  local_test_frac: 0.2
+  min_size: 20
+  data_seed: null
+  femnist_writers: 500
+  augment: null
+  val_size: 5000
+model:
+  arch: resnet18
+  norm: gn
+  gn_groups: 2
+client:
+  local_epochs: 1
+  batch_size: 32
+  lr: 0.1
+  momentum: 0.0
+  weight_decay: 0.0005
+  prox_mu: 0.0
+compression:
+  topk: 0.02
+  error_feedback: true
+  ef_offload: true
+  quant_bits: 0
+  index_bytes: 4
+  value_bytes: 4
+  header_bytes_per_tensor: 0
+  meta_bytes: 0
+  downlink:
+    mode: sync
+    topk: 0.01
+system:
+  concurrency: 20
+  noise_sigma: 0.3
+  latency_s: 0.05
+  base_batch_time_s: 0.5
+  include_download_time: true
+  over_selection: 0.3
+  deadline_s: 720.0
+  availability:
+    type: always
+  device_classes:
+  - name: fast
+    compute_mult: 1.0
+    bandwidth_mbps: 10.0
+    down_bandwidth_mbps: 20.0
+    share: 0.3
+  - name: medium
+    compute_mult: 3.0
+    bandwidth_mbps: 5.0
+    down_bandwidth_mbps: 10.0
+    share: 0.5
+  - name: slow
+    compute_mult: 10.0
+    bandwidth_mbps: 1.0
+    down_bandwidth_mbps: 2.0
+    share: 0.2
+strategy:
+  name: fedbuff
+  params:
+    buffer_size: 10
+    server_lr: 1.0
+    server_momentum: 0.0
+    staleness_form: none
+run:
+  max_sim_time_h: 12.0
+  max_server_steps: 0
+  max_uploads: 0
+  eval_interval_h: 0.25
+  client_eval_every: 4
+  align_every: 0
+  probe_size: 2048
+  target_acc: []
+  log_steps: true
+  stop_on_divergence: true
+backend:
+  device: cuda
+  deterministic: true
+  eval_batch_size: 1024
+_env:
+  python: 3.13.14
+  numpy: 2.4.6
+  host: 0c159c7b7376
+  start_time: '2026-12-01 03:19:30'
+  torch: 2.11.0+cu128
+  cuda: '12.8'
+  gpu: NVIDIA RTX A5000

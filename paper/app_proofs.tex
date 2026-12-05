@@ -1,0 +1,152 @@
+\section{Proofs}
+\label{app:proofs}
+
+Throughout, $\widehat G^2=G^2+\sigma^2/E$, $\Psi_u=1+\Omega_u$ and
+$\Exp_t[\cdot]:=\Exp[\cdot\mid\mathcal F_t]$.
+
+\subsection{Lemma~\ref{ss:lem:topk}}
+In each tensor block $j$, $\mathcal C_K$ keeps an index set $I_j$ of size
+$k_j=\lceil Kd_j\rceil$ containing the largest $|x_\ell|$. The mean of the $d_j-k_j$
+smallest squares does not exceed the mean of all $d_j$ squares, so
+$\sum_{\ell\notin I_j}x_\ell^2\le\frac{d_j-k_j}{d_j}\sum_{\ell}x_\ell^2\le(1-K)\sum_\ell x_\ell^2$
+using $k_j\ge Kd_j$. Summing over blocks gives the first claim; the other two are immediate
+because $\mathcal C_K$ zeroes a subset of coordinates and leaves the rest untouched.\qed
+
+\subsection{Lemma~\ref{ss:lem:memory}}
+By Lemma~\ref{ss:lem:topk}, $\norm{m^{t+1}}^2\le(1-K)\norm{m^t+b^t}^2$. For $\beta>0$,
+$\norm{m^t+b^t}^2\le(1+\beta)\norm{m^t}^2+(1+\beta^{-1})\norm{b^t}^2$. Choosing $\beta$ so
+that $(1-K)(1+\beta)=1-K/2$, i.e. $\beta=\frac{K/2}{1-K}$ (the case $K=1$ is trivial), gives
+$1+\beta^{-1}=\frac{2-K}{K}$ and
+\begin{equation}
+\label{app:eq:rec}
+\norm{m^{t+1}}^2\le\Big(1-\tfrac K2\Big)\norm{m^t}^2+\tfrac{(1-K)(2-K)}{K}\norm{b^t}^2 .
+\end{equation}
+With $a=1-K/2$ and $c=\frac{(1-K)(2-K)}{K}$, unrolling from $m^0=0$ gives
+$\norm{m^t}^2\le c\sum_{r<t}a^{t-1-r}\norm{b^r}^2$, hence
+$\sum_{t<T}\norm{m^t}^2\le\frac{c}{1-a}\sum_{r<T}\norm{b^r}^2=\frac{2c}{K}\sum_{r<T}\norm{b^r}^2$,
+which is \eqref{ss:eq:memory}. Every step is pathwise.\qed
+
+\begin{corollary}[Public gap]\label{app:cor:gap}
+With $m^t=z^t$, $b^t=d^t$, $\mathcal C_K=\Cd$:
+$\frac1T\sum_{t<T}\norm{z^t}^2\le\Omega_d\frac1T\sum_{t<T}\norm{d^t}^2$.
+\end{corollary}
+
+\begin{corollary}[EF memory]\label{app:cor:ef}
+Along client $k$'s own participations, \eqref{eq:client} is the recursion of
+Lemma~\ref{ss:lem:memory} with $\mathcal C_K=\Cu$ and inputs $\Delta$; $e_k$ is constant
+between participations. Using $\Exp\norm{\Delta_i}^2\le\gamma^2\widehat G^2$,
+\begin{equation}
+\label{app:eq:efbound}
+\frac1T\sum_{t<T}\sum_{k=1}^N\Exp\norm{e_k^{(t)}}^2\le N\,\Omega_u\,\gamma^2\widehat G^2 .
+\end{equation}
+\end{corollary}
+
+\eqref{app:eq:efbound} replaces each client's participation frequency $\pi_k\le1$ by $1$,
+and Lemma~\ref{ss:lem:virtual} pays a further $N$ through Cauchy--Schwarz; together these
+produce the $N^2/M^2$ in $\Psi_{\mathrm{ef}}$. Exploiting $\sum_k\pi_k=M$ should give
+$\Psi_{\mathrm{ef}}=O(\Omega_u)$; we do not pursue it because the term is second order.
+
+\subsection{Lemma~\ref{ss:lem:virtual}}
+All memories start at $0$, so $\tilde w^0=w^0$. By \eqref{eq:client} the memories of the
+clients in $\mathcal B_t$ move by $\Delta_i-S_i$ and the others do not move, so
+$\sum_ke_k^{(t+1)}=\sum_ke_k^{(t)}+\sum_{i}(\Delta_i-S_i)$. With
+$w^{t+1}=w^t+\frac1M\sum_iS_i$,
+\[
+\tilde w^{t+1}=w^t+\tfrac1M\textstyle\sum_iS_i+\tfrac1M\sum_ke_k^{(t)}+\tfrac1M\sum_i(\Delta_i-S_i)
+=\tilde w^t+\tfrac1M\sum_i\Delta_i,
+\]
+and $\frac1M\sum_i\Delta_i=-\gamma D^t$. The last claim is Cauchy--Schwarz.\qed
+
+\subsection{Step-size and displacement}
+
+\begin{lemma}\label{app:lem:step}
+$\Exp\norm{d^t}^2\le2\gamma^2\widehat G^2\Psi_u$ and $\Exp\norm{S_i}^2\le2\gamma^2\widehat G^2\Psi_u$.
+\end{lemma}
+\begin{proof}
+$\norm{S_i}\le\norm{\Delta_i}+\norm{e_{k_i}}$ by Lemma~\ref{ss:lem:topk}, so
+$\Exp\norm{S_i}^2\le2\gamma^2\widehat G^2(1+\Omega_u)$ by Corollary~\ref{app:cor:ef};
+Jensen on $d^t=\frac1M\sum_iS_i$ transfers the bound.
+\end{proof}
+
+\begin{lemma}\label{app:lem:disp}
+$\displaystyle\frac1T\sum_{t<T}\frac1{ME}\sum_{i\in\mathcal B_t}\sum_{e<E}\Exp\norm{y_i^e-\tilde w^t}^2
+\le4\gamma^2\widehat G^2\Psi+\frac{4\tau_{\max}}{T}\Theta_T$, with
+$\Theta_T=\max_{t<T}\Exp\norm{z^t}^2=O(\gamma^2\widehat G^2\Omega_d)$.
+\end{lemma}
+\begin{proof}
+Decompose $y_i^e-\tilde w^t=(y_i^e-y_i^0)-z^{v_i}-\sum_{r=v_i}^{t-1}d^r-\frac1M\sum_ke_k^{(t)}$
+and use $\norm{\cdot}^2\le4(\cdot)$ on the four terms. (a) Local drift:
+$\Exp\norm{y_i^e-y_i^0}^2\le\eta_l^2e^2(G^2+\sigma^2/E)\le\gamma^2\widehat G^2$.
+(b) Public gap: averaging over $t$ and shifting the index by $\tau_i\le\tau_{\max}$,
+Corollary~\ref{app:cor:gap} with Lemma~\ref{app:lem:step} bounds it by
+$\gamma^2\widehat G^2\Psi_{\mathrm{dl}}$ plus the boundary term. (c) Staleness: Jensen gives
+$\norm{\sum_{r=v_i}^{t-1}d^r}^2\le\tau_{\max}\sum_{r=t-\tau_{\max}}^{t-1}\norm{d^r}^2$, and
+averaging gives $\gamma^2\widehat G^2\Psi_{\mathrm{st}}$. (d) EF offset:
+Lemma~\ref{ss:lem:virtual} and \eqref{app:eq:efbound} give
+$\gamma^2\widehat G^2\Psi_{\mathrm{ef}}$.
+\end{proof}
+
+\subsection{Theorem~\ref{ss:thm:main}}
+
+\emph{Step 1.} By Lemma~\ref{ss:lem:virtual} and $L$-smoothness of $\Ft$,
+$\Ft(\tilde w^{t+1})\le\Ft(\tilde w^t)-\gamma\ip{\nabla\Ft(\tilde w^t)}{D^t}+\frac{L\gamma^2}{2}\norm{D^t}^2$.
+
+\emph{Step 2.} The mini-batches of $\mathcal B_t$ are fresh given $\mathcal F_t$, so
+$\Exp_t[D^t]=\frac1{ME}\sum_i\sum_e\Exp_t[\nabla F_{k_i}(y_i^e)]$; by
+Assumption~\ref{ss:ass:part} the identities are i.i.d.\ $\tilde p$ and independent of the
+mini-batches, so $\Exp_t[D^t]=\nabla\Ft(\tilde w^t)+R^t$ with
+$\norm{R^t}\le\frac{L}{ME}\sum_i\sum_e\Exp_t\norm{y_i^e-\tilde w^t}$. Young's inequality
+gives $\ip{\nabla\Ft(\tilde w^t)}{\Exp_tD^t}\ge\frac12\norm{\nabla\Ft(\tilde w^t)}^2-\frac12\norm{R^t}^2$.
+
+\emph{Step 3.} The entries are conditionally independent, so the variance of their average
+is $1/M$ of one entry's, at most $\sigma^2/E+\tilde\zeta^2$; hence
+$\Exp_t\norm{D^t}^2\le2\norm{\nabla\Ft(\tilde w^t)}^2+2\norm{R^t}^2+\frac1M(\frac{\sigma^2}{E}+\tilde\zeta^2)$.
+
+\emph{Step 4.} Combining and using $\gamma L\le\frac12$ gives
+$\frac\gamma2-L\gamma^2\ge\frac\gamma4$ and $\frac\gamma2+L\gamma^2\le\gamma$; telescoping
+over $t<T$ and dividing by $\gamma T/4$,
+\begin{equation}
+\label{app:eq:vbound}
+\frac1T\sum_{t<T}\Exp\norm{\nabla\Ft(\tilde w^t)}^2
+\le\frac{4\Delta_0}{\gamma T}+\frac{2L\gamma}{M}\Big(\frac{\sigma^2}{E}+\tilde\zeta^2\Big)
++\frac4T\sum_{t<T}\Exp\norm{R^t}^2 .
+\end{equation}
+
+\emph{Step 5.} Jensen and Lemma~\ref{app:lem:disp} give
+$\frac1T\sum_t\Exp\norm{R^t}^2\le4L^2\gamma^2\widehat G^2\Psi+O(\tau_{\max}\Theta_T/T)$,
+which yields \eqref{ss:eq:main} at the virtual iterates with constant $16$.
+
+\emph{Step 6.} $\norm{\nabla\Ft(w^t)}^2\le2\norm{\nabla\Ft(\tilde w^t)}^2+2L^2\norm{w^t-\tilde w^t}^2$
+and $\frac1T\sum_t\Exp\norm{w^t-\tilde w^t}^2\le\gamma^2\widehat G^2\Psi_{\mathrm{ef}}$ double
+$(\mathrm I),(\mathrm{II})$ and add $2L^2\gamma^2\widehat G^2\Psi_{\mathrm{ef}}$, giving
+$c_0\le64$. The same argument with $\norm{w^t-\hat x^t}^2=\norm{z^t}^2$ and
+Corollary~\ref{app:cor:gap} gives the statement at $\hat x^t$. Finally
+$\norm{\nabla F(w)}^2-\norm{\nabla\Ft(w)}^2\le2\delta_p\zeta G$ by H\"older.\qed
+
+\subsection{Proposition~\ref{ss:prop:kd}}
+Write $\varphi=1/K_d$ and restrict to $\bar gK_d<1$, where
+$t_{\mathrm{cyc}}=\alpha+\beta K_d$ and $T=\Theta'/(\alpha+\beta K_d)$ with
+$\Theta'=\Theta C/M$. Optimising $\gamma$ as in Corollary~\ref{ss:cor:rate} and keeping the
+two $K_d$-dependent orders,
+\begin{equation}
+\label{app:eq:budget}
+B(K_d)=A_1\sqrt{\tfrac{\alpha+\beta K_d}{\Theta'}}+A_2\tfrac{\alpha+\beta K_d}{\Theta'}\Psi(K_d),
+\qquad \Psi(K_d)=\Psi_0+2\Psi_u\Omega(K_d),
+\end{equation}
+with $A_1,A_2>0$ independent of $K_d$ and $\Psi_0=1+\Psi_{\mathrm{st}}+\Psi_{\mathrm{ef}}$.
+Since $\Omega(K_d)=4\varphi^2-6\varphi+2$, the second summand is a polynomial in
+$\varphi,\varphi^{-1}$ whose leading term $8A_2\Psi_u\alpha\varphi^2/\Theta'$ dominates as
+$\varphi\to\infty$; hence $B\to\infty$ as $K_d\downarrow0$ and $B$ is strictly convex in
+$\varphi$ for large $\varphi$. At the other end $\Omega(1)=0$, $\Omega'(1)=-2$ and
+\[
+B'(1^-)=\frac{A_1\beta}{2\sqrt{\Theta'(\alpha+\beta)}}+\frac{A_2}{\Theta'}\big(\beta\Psi_0-4\Psi_u(\alpha+\beta)\big),
+\]
+which is negative under the stated condition, so $K_d=1$ is not optimal and a minimiser
+$K_d^\star\in(0,1)$ exists. Differentiating the stationarity condition in
+$\beta=c_{\mathrm{dn}}\bar g$ gives $\partial K_d^\star/\partial c_{\mathrm{dn}}<0$ and
+$\partial K_d^\star/\partial\bar g>0$.\qed
+
+The two monotonicity claims follow from \eqref{app:eq:budget} alone; the location of
+$K_d^\star$ depends on constants of an upper bound and is not predicted. The time model
+treats the download fraction as $\bar gK_d$, ignoring the overlap between successive
+refreshes; with overlap the true fraction is smaller, which strengthens the conclusion.

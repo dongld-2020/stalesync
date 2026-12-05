@@ -1,0 +1,6 @@
+# analysis and figures only; the simulator's own requirements (torch, torchvision)
+# are listed in code/ once the full tree is copied in.
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+PyYAML>=6.0

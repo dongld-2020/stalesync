@@ -1,0 +1,66 @@
+\documentclass[border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\begin{document}
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,minimum height=7mm},
+  srv/.style={box,fill=blue!6,draw=blue!55},
+  cli/.style={box,fill=black!4,draw=black!45,minimum width=26mm},
+  op/.style={box,fill=orange!10,draw=orange!65},
+  ar/.style={-{Latex[length=4pt,width=3.4pt]},thick,draw=black!65},
+  lab/.style={font=\scriptsize,inner sep=1pt},
+  cell/.style={draw=black!45,minimum width=4.4mm,minimum height=4.4mm,inner sep=0pt,font=\tiny},
+]
+
+%% ---------------- (a) server: public model refresh -------------------------
+\node[srv,minimum width=22mm] (w) {true model $w^{t+1}$};
+\node[srv,minimum width=22mm,below=10mm of w] (xh) {public model $\hat{x}^{t}$};
+\node[op,right=14mm of $(w)!0.5!(xh)$,minimum width=15mm] (cd) {$\mathcal{C}_d$\\top-$K_d$};
+\node[srv,right=14mm of cd,minimum width=27mm] (xn) {$\hat{x}^{t+1}=\hat{x}^{t}+u^{t}$};
+
+\draw[ar] (w.east) -- ++(5mm,0) |- (cd.west);
+\draw[ar] (xh.east) -- ++(5mm,0) |- (cd.west);
+\node[lab,above right=1mm and -3mm of cd.north] {$w^{t+1}-\hat{x}^{t}$};
+\draw[ar] (cd) -- node[lab,above]{$u^{t}$} (xn);
+
+\node[lab,below=9mm of xn.south,anchor=north] (stlab) {version stamps $s\in\mathbb{N}^{d}$};
+\foreach \i/\v/\c in {0/5/black!8, 1/9/orange!45, 2/2/black!8, 3/9/orange!45, 4/7/black!8,
+                      5/9/orange!45, 6/1/black!8, 7/4/black!8}{
+  \node[cell,fill=\c] at ($(stlab.south)+(\i*4.6mm-16.1mm,-3.6mm)$) {\v};
+}
+\node[lab,below=9.2mm of stlab.south,anchor=north,align=center] (stcap)
+  {$s_j\leftarrow t+1$ for every $j$ in the support of $u^{t}$\\[-1pt]
+   (shaded: refreshed at the current version $t+1=9$)};
+
+\begin{scope}[on background layer]
+  \node[fit=(w)(xh)(cd)(xn)(stlab)(stcap),draw=blue!35,dashed,rounded corners=3pt,
+        inner sep=6mm,fill=blue!2] (srvbox) {};
+\end{scope}
+\node[lab,anchor=north west,font=\scriptsize\bfseries] at ($(srvbox.north west)+(1mm,-0.5mm)$)
+  {(a) one public model and one stamp per coordinate: $O(d)$ server state};
+
+%% ---------------- (b) staleness-billed download ----------------------------
+\node[anchor=north west,font=\scriptsize\bfseries] (btitle)
+  at ($(srvbox.south west)+(1mm,-4mm)$) {(b) a client is billed only for the changes it missed};
+
+\coordinate (anch) at ($(srvbox.west)+(6mm,0)$);
+\node[cli,below=6mm of btitle.south west,anchor=north west] (c1) {client holding $v=8$};
+\node[cli,right=8mm of c1] (c2) {client holding $v=4$};
+\node[cli,right=8mm of c2] (c3) {client holding $v=0$};
+
+\foreach \n/\cc/\fw in {c1/1/3.4mm, c2/4/13.6mm, c3/8/27.2mm}{
+  \coordinate (b\n) at ($(\n.south)+(-13.6mm,-4mm)$);
+  \draw[draw=black!30,fill=black!3] (b\n) rectangle ++(27.2mm,3mm);
+  \draw[draw=orange!75,fill=orange!40] (b\n) rectangle ++(\fw,3mm);
+  \node[lab,below=6.6mm of \n.south,anchor=north]
+    {$|\{j: s_j>v\}|=\cc$ of $d$};
+}
+\draw[ar,draw=orange!75] ($(srvbox.south east)+(-18mm,0)$) -- ++(0,-7mm);
+
+\node[lab,below=13mm of c2.south,anchor=north,align=center]
+  {download cost $\min\!\big(4d,\;8n,\;4n+\lceil d/8\rceil\big)$ bytes with $n=|\{j: s_j>v\}|$;\\[-1pt]
+   no per-client state is kept, and every missed coordinate is charged once, not once per round};
+\end{tikzpicture}
+\end{document}

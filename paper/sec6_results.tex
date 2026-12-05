@@ -1,0 +1,172 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{CIFAR-10: the main comparison}
+
+Table~\ref{tab:main} reports all thirteen methods over three seeds. \method\ is first on
+\emph{every} seed and the ordering of the top three is identical on all of them. The
+paired differences are tight: $+0.054\pm0.004$ over QAFeL (per seed $+0.057$, $+0.050$,
+$+0.056$), $+0.111\pm0.014$ over uplink-only top-$K$ with error feedback, and
+$+0.213\pm0.019$ over the strongest dense asynchronous method.
+
+\begin{table}[t]
+\centering\small
+\caption{CIFAR-10 Dir$(0.1)$, $12$~h simulated, download charged. Mean $\pm$ sd over
+seeds $42/84/126$. ``Score'' is validation accuracy averaged over the last five
+evaluations; ``slow'' is test accuracy on the slow device class.}
+\label{tab:main}
+\begin{tabular}{lccccrr}
+\toprule
+Method & Score & Test acc. & Slow & Worst-10\% & Up (GB) & Total (GB)\\
+\midrule
+\textbf{\method} & $\mathbf{0.684\pm0.028}$ & $0.678\pm0.055$ & $0.673\pm0.050$ & $0.312\pm0.108$ & $60$ & $\mathbf{248}$\\
+QAFeL ($4$ bit) & $0.630\pm0.027$ & $0.628\pm0.049$ & $0.634\pm0.091$ & $0.270\pm0.110$ & $93$ & $666$\\
+FedBuff+top-$K$+EF & $0.573\pm0.018$ & $0.612\pm0.024$ & $0.612\pm0.066$ & $\mathbf{0.356\pm0.041}$ & $121$ & $727$\\
+CA2FL & $0.471\pm0.033$ & $0.503\pm0.021$ & $0.512\pm0.070$ & $0.239\pm0.087$ & $273$ & $547$\\
+FADAS & $0.465\pm0.016$ & $0.475\pm0.009$ & $0.472\pm0.047$ & $0.206\pm0.025$ & $273$ & $547$\\
+FedAvgM & $0.462\pm0.072$ & $0.506\pm0.079$ & $0.483\pm0.113$ & $0.160\pm0.139$ & $198$ & $457$\\
+SelfDistillCore & $0.440\pm0.018$ & $0.444\pm0.017$ & $0.416\pm0.065$ & $0.150\pm0.033$ & $162$ & $515$\\
+FedBuff-M & $0.435\pm0.031$ & $0.446\pm0.041$ & $0.482\pm0.077$ & $0.146\pm0.065$ & $273$ & $547$\\
+FedBuff & $0.423\pm0.023$ & $0.428\pm0.059$ & $0.454\pm0.085$ & $0.163\pm0.096$ & $273$ & $547$\\
+FedAsync & $0.402\pm0.030$ & $0.400\pm0.034$ & $0.395\pm0.066$ & $0.159\pm0.033$ & $273$ & $546$\\
+FedProx & $0.390\pm0.011$ & $0.391\pm0.030$ & $0.376\pm0.062$ & $0.094\pm0.061$ & $198$ & $457$\\
+FedAvg & $0.390\pm0.010$ & $0.391\pm0.030$ & $0.373\pm0.063$ & $0.095\pm0.064$ & $198$ & $457$\\
+SEAFL & $0.388\pm0.012$ & $0.400\pm0.039$ & $0.402\pm0.093$ & $0.090\pm0.077$ & $273$ & $547$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cost to reach a target matters more than accuracy at a fixed budget. To reach $60\%$ test
+accuracy, \method\ needs $9.2$~h and $189$~GB on all three seeds; QAFeL needs $9.7$~h and
+$534$~GB; FedBuff with top-$K$ and EF reaches it on two seeds out of three, after
+$11.9$~h and $724$~GB. The time advantage is modest; the traffic advantage is a factor of
+$2.8$.
+
+\subsection{Generalisation, and the scope condition}
+
+\begin{table}[t]
+\centering\small
+\caption{Stage~2: seven methods, three seeds, same budget and cost model.}
+\label{tab:stage2}
+\begin{tabular}{lcr@{\qquad}lcr}
+\toprule
+\multicolumn{3}{c}{CIFAR-100 Dir$(0.3)$} & \multicolumn{3}{c}{FEMNIST ($100$ writers)}\\
+\cmidrule(r){1-3}\cmidrule(l){4-6}
+Method & Score & Total (GB) & Method & Score & Total (GB)\\
+\midrule
+\textbf{\method} & $\mathbf{0.444\pm0.004}$ & $\mathbf{233}$ & CA2FL & $0.833\pm0.006$ & $599$\\
+QAFeL & $0.392\pm0.008$ & $657$ & FedBuff & $0.829\pm0.013$ & $599$\\
+FedBuff+top-$K$+EF & $0.365\pm0.008$ & $723$ & QAFeL & $0.828\pm0.013$ & $847$\\
+FedAvgM & $0.338\pm0.009$ & $469$ & \textbf{\method} & $0.828\pm0.013$ & $\mathbf{342}$\\
+FADAS & $0.224\pm0.011$ & $549$ & FedAvgM & $0.826\pm0.011$ & $519$\\
+FedBuff & $0.213\pm0.002$ & $549$ & FedBuff+top-$K$+EF & $0.826\pm0.011$ & $887$\\
+CA2FL & $0.177\pm0.019$ & $549$ & FADAS & $0.813\pm0.011$ & $599$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_cifar100}
+\caption{CIFAR-100 Dir$(0.3)$, mean of three seeds, shaded band one standard deviation.
+(a)~Accuracy against the bytes it cost, both directions charged; (b)~the same runs against
+simulated wall-clock time. The separation in (a) is much larger than in (b): the method
+buys most of its advantage per byte rather than per second, which is what a
+communication method should do. The two dense asynchronous baselines and QAFeL run to
+higher byte counts and are truncated at the end of the $12$~h budget.}
+\label{fig:cifar100}
+\end{figure}
+
+On CIFAR-100 the result transfers unchanged (Figure~\ref{fig:cifar100}): first place on
+every seed,
+$+0.051\pm0.006$ over QAFeL and $+0.078\pm0.009$ over uplink-only compression, with
+$233$~GB against $657$ and $723$.
+
+On FEMNIST \emph{no method is more accurate than any other}. All seven lie within $0.02$,
+and every paired difference against \method\ has $|d|\le0.006$ with a standard deviation
+of the same size. The reason is visible in the setup: the LEAF CNN is $41\%$ smaller than
+ResNet-18 and the task saturates near $83\%$ well inside the budget, so communication
+never becomes the binding constraint and there is nothing for a communication method to
+win. We state this as a scope condition: \textbf{the accuracy benefit of bidirectional
+compression appears only where the link binds}; where it does not, the contribution is
+the traffic reduction alone --- which here is still a factor of $2.5$ against QAFeL.
+
+FEMNIST also gives the cleanest statement of the problem. Uplink-only compression moves
+$887$~GB and QAFeL $847$~GB, against $599$~GB for dense FedBuff: \emph{compressing one
+direction made the run more expensive in total}. Only compressing both directions lowers
+the total, to $342$~GB.
+
+\subsection{Ablations}
+\label{sec:ablation}
+
+\paragraph{Where the gain comes from.} Table~\ref{tab:mode} replaces the downlink
+mechanism while holding everything else fixed, over three seeds. Each step helps, and the
+coordinate stamps --- the only component that is new --- are worth $+0.038$ accuracy and
+$26\%$ of the bytes over the best possible update log. This is the smallest and least
+certain of the three steps: one seed gives only $+0.007$.
+
+\begin{table}[t]
+\centering\small
+\caption{Downlink mechanism, three seeds, $K_u=2\%$, $K_d=1\%$. Paired differences are
+\method\ minus the row.}
+\label{tab:mode}
+\begin{tabular}{lccrr}
+\toprule
+Downlink & Score & Paired diff. & Total (GB) & Steps\\
+\midrule
+Dense model every dispatch & $0.535\pm0.028$ & $+0.148\pm0.046$ & $839$ & $1\,802$\\
+Lossless delta (changed coordinates) & $0.599\pm0.023$ & $+0.085\pm0.020$ & $626$ & $2\,293$\\
+Sparse $K_d$ + per-refresh log & $0.646\pm0.057$ & $+0.038\pm0.029$ & $334$ & $3\,091$\\
+\textbf{Sparse $K_d$ + coordinate stamps} & $\mathbf{0.684\pm0.028}$ & --- & $\mathbf{248}$ & $3\,232$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.52\linewidth]{fig_mode}
+\caption{The four downlink mechanisms of Table~\ref{tab:mode} in the traffic--accuracy
+plane (CIFAR-10, three seeds, $K_u=2\%$, $K_d=1\%$). Each replacement moves the operating
+point down and to the left; the version stamps, the only new component, account for the
+last step.}
+\label{fig:mode}
+\end{figure}
+
+\paragraph{The analysis' predictions.} Proposition~\ref{ss:prop:kd} predicts that the
+advantage shrinks as the broadcast stops being the bottleneck, and that $K_d^\star$ is
+interior. Both hold. Varying the downlink/uplink bandwidth ratio, the gap to QAFeL is
+$+0.045$ at $1\times$, $+0.081$ at $2\times$, $+0.057$ at $4\times$ and $+0.007$ at
+$10\times$: with a fast downlink the two methods are indistinguishable. Varying $K_d$ at
+$K_u=2\%$ gives $0.5\%\!\to\!$ worse than $1\%$, $1\%\!\to\!0.664$, $5\%\!\to\!0.616$,
+$10\%\!\to\!0.547$, $20\%\!\to\!0.574$: an interior optimum at $1$--$2\%$.
+Figure~\ref{fig:theory} shows both sweeps.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_theory}
+\caption{Two predictions of the analysis, on CIFAR-10 (seed $42$; the locked default of
+Table~\ref{tab:main} is the open marker in (b)). (a)~As the downlink is made faster
+relative to the uplink, every method improves but the gap to QAFeL --- printed above the
+\method\ curve --- collapses from $+0.045$ to $+0.007$: the benefit is a downlink-bandwidth
+effect, not a generic one. (b)~Making the refresh denser costs both accuracy and traffic
+over the range tested; together with the $0.5\%$ arm, which is worse than $1\%$, this
+places $K_d^\star$ in the interior, as Proposition~\ref{ss:prop:kd} predicts.}
+\label{fig:theory}
+\end{figure}
+
+\paragraph{Components.} Removing uplink error feedback costs $0.246$ ($0.418$ against
+$0.664$) --- by far the largest single effect, and the reason the earlier design of this
+work failed. Sparsifying the uplink further helps up to a point: $K_u=2\%$ gives $0.664$,
+$10\%$ gives $0.490$, $50\%$ and $100\%$ give $0.338$ and $0.353$ with identical byte
+counts, as expected when a $4$-byte index plus a $4$-byte value costs the same as a dense
+coordinate.
+
+\paragraph{Components we removed.} Adding back the staleness weights of the earlier design
+costs $0.099$; adding back its exponentially weighted knowledge bank costs $0.335$. The
+pivot is confirmed inside the new method, not merely against it.
+
+\paragraph{Scale.} With the number of clients $N$, the mean download fraction grows for
+both mechanisms, as predicted: $0.08\to0.12$ for \method\ at $N=50\to100$ and
+$0.55\to0.77\to0.89$ for QAFeL at $N=50\to100\to200$. \method\ leads at both $N$ it could
+be run at ($+0.030$ and $+0.052$). At $N=200$ the two error-feedback methods exceeded the
+simulator's memory, which we discuss in Section~\ref{sec:limits}.

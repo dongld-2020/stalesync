@@ -1,0 +1,114 @@
+%% StaleSync -- manuscript for Knowledge-Based Systems (Elsevier), spec v3.
+%% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+\documentclass[preprint,11pt,3p]{elsarticle}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,multirow,makecell,array}
+\usepackage{graphicx}
+\graphicspath{{figs/}}
+%% keep floats near their text: the paper has six figures and four tables.
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{enumitem}
+\setlist[itemize,enumerate]{nosep,leftmargin=*}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Exp}{\mathbb{E}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\left\langle #1,\,#2\right\rangle}
+\newcommand{\Ft}{\widetilde F}
+\newcommand{\Cu}{\mathcal{C}_{u}}
+\newcommand{\Cd}{\mathcal{C}_{d}}
+\newcommand{\method}{StaleSync}
+%% \res{} marks a number still to be filled from the logs.
+\newcommand{\res}[1]{\textcolor{red}{#1}}
+
+\journal{Knowledge-Based Systems}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Staleness-Aware Sparse Synchronisation: Bidirectional Compression for
+Buffered Asynchronous Federated Learning}
+
+%% Author block to be completed by the author team.
+\author[ueh]{Duy-Dong Le\corref{cor}}
+\ead{dongld@ueh.edu.vn}
+\author[nict]{Minh-Son Dao}
+\author[nict]{Anh-Khoa Tran}
+\author[sgu]{The-Bao Pham}
+\author[iuh]{Tuong-Nguyen Huynh}
+\author[ueh]{Thai-Thinh Dang}
+\cortext[cor]{Corresponding author.}
+\address[ueh]{University of Economics Ho Chi Minh City (UEH), Ho Chi Minh City, Vietnam}
+\address[nict]{National Institute of Information and Communications Technology (NICT), Koganei, Tokyo, Japan}
+\address[sgu]{Saigon University (SGU), Ho Chi Minh City, Vietnam}
+\address[iuh]{Industrial University of Ho Chi Minh City (IUH), Ho Chi Minh City, Vietnam}
+
+\begin{abstract}
+Buffered asynchronous federated learning removes the synchronisation barrier that
+makes stragglers expensive, and sparsifying the client updates removes most of the
+upload cost. We show that this is not enough. Once the \emph{download} is charged
+in wall-clock time, compressing only the uplink can \emph{increase} the total traffic
+of a run, because cheaper uploads buy more server steps and every extra step makes
+every dispatched client pay for a full model again. We propose \method, which
+compresses both directions of a buffered asynchronous pipeline. The server maintains
+a public model that the clients also hold and, after each buffer flush, publishes a
+per-tensor top-$K_d$ refresh of the gap between its true model and that public model,
+keeping what it did not send for the next refresh. A version stamp on every coordinate
+lets a returning client download exactly the \emph{union} of the coordinates that
+changed since the version it holds --- each changed coordinate once, however many
+refreshes it missed --- with $O(d)$ server state and no per-client bookkeeping.
+We prove that the client error-feedback memory and the server public-model gap obey
+the same contraction, which yields a single lemma, an additive error decomposition and
+an $O(1/\sqrt{T})$ rate unaffected by compression in either direction, together with a
+testable prediction: the optimal downlink sparsity is interior and moves with the link
+asymmetry. Against twelve baselines under an equal tuning budget and a wall-clock model
+that charges both directions, \method\ reaches a higher accuracy at a fixed time budget
+than the strongest bidirectional baseline on CIFAR-10 ($+0.054$) and CIFAR-100 ($+0.051$),
+consistently on every seed, while using $2.5$--$3\times$ less total traffic on all three
+benchmarks. On FEMNIST, where the model is small and the task saturates, no method is
+more accurate than any other and the contribution reduces to the traffic saving --- a
+scope condition we state rather than hide.
+\end{abstract}
+
+\begin{keyword}
+Federated learning \sep asynchronous optimisation \sep communication efficiency \sep
+bidirectional compression \sep error feedback \sep non-IID data
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sec1_intro}
+\input{sec2_related}
+\input{sec3_method}
+\input{sec4_theory}
+\input{sec5_setup}
+\input{sec6_results}
+\input{sec7_discussion}
+\input{sec8_conclusion}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+
+\appendix
+\input{app_proofs}
+
+\end{document}

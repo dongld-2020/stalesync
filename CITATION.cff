@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code or these logs, please cite the paper."
+title: "StaleSync: staleness-aware sparse synchronisation for buffered asynchronous federated learning"
+authors:
+  - family-names: Le
+    given-names: Duy-Dong
+    affiliation: "University of Economics Ho Chi Minh City (UEH)"
+  - family-names: Dao
+    given-names: Minh-Son
+    affiliation: "National Institute of Information and Communications Technology (NICT)"
+  - family-names: Tran
+    given-names: Anh-Khoa
+    affiliation: "National Institute of Information and Communications Technology (NICT)"
+  - family-names: Pham
+    given-names: The-Bao
+    affiliation: "Saigon University (SGU)"
+  - family-names: Huynh
+    given-names: Tuong-Nguyen
+    affiliation: "Industrial University of Ho Chi Minh City (IUH)"
+  - family-names: Dang
+    given-names: Thai-Thinh
+    affiliation: "University of Economics Ho Chi Minh City (UEH)"
+year: 2026

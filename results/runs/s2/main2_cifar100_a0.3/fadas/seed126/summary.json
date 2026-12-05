@@ -1,0 +1,70 @@
+{
+ "stop_reason": "max_sim_time",
+ "diverged": false,
+ "sim_time_h": 12.0,
+ "wall_time_s": 947.4010903835297,
+ "server_steps": 615,
+ "uploads": 6153,
+ "dispatches": 6173,
+ "failed": 0,
+ "discarded": 0,
+ "bytes_up_mb": 276149.888784,
+ "bytes_down_mb": 277047.499344,
+ "final": {
+  "time_s": 43200.0,
+  "time_h": 12.0,
+  "version": 615,
+  "acc": 0.24629999697208405,
+  "loss": 3.1215081214904785,
+  "bytes_up": 276149888784,
+  "bytes_down": 277047499344,
+  "uploads": 6153,
+  "wall_s": 946.52,
+  "val_acc": 0.24740000069141388,
+  "val_loss": 3.0947489738464355,
+  "client_acc_mean": 0.23681645413917318,
+  "client_acc_worst10": 0.15163915967313307,
+  "acc_fast": 0.24703886067301825,
+  "acc_medium": 0.23665639602790567,
+  "acc_slow": 0.22188298961657443
+ },
+ "best_acc": 0.24650000035762787,
+ "targets": {},
+ "staleness_hist": {
+  "0": 747,
+  "1": 3126,
+  "2": 1469,
+  "3": 20,
+  "5": 25,
+  "6": 184,
+  "7": 383,
+  "8": 169,
+  "9": 26,
+  "10": 1
+ },
+ "uploads_per_class": {
+  "fast": 2137,
+  "medium": 3228,
+  "slow": 788
+ },
+ "num_params": 11220132,
+ "model_mb": 44.880528,
+ "upload_mb_per_client": 44.880528,
+ "mode": "async",
+ "experiment": {
+  "name": "fadas",
+  "group": "main2_cifar100_a0.3",
+  "method": "fadas"
+ },
+ "seed": 126,
+ "downlink": {
+  "mode": "full",
+  "topk": 1.0,
+  "send": "union",
+  "bits": null,
+  "dispatches": 6173,
+  "dense_downloads": 6173,
+  "mean_download_frac": 1.0,
+  "mean_refresh_density": 0.0
+ }
+}

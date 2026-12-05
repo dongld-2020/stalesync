@@ -1,0 +1,69 @@
+{
+ "stop_reason": "max_sim_time",
+ "diverged": false,
+ "sim_time_h": 12.0,
+ "wall_time_s": 288.75764536857605,
+ "server_steps": 1134,
+ "uploads": 11347,
+ "dispatches": 11367,
+ "failed": 0,
+ "discarded": 0,
+ "bytes_up_mb": 299737.903976,
+ "bytes_down_mb": 300266.216136,
+ "final": {
+  "time_s": 43200.0,
+  "time_h": 12.0,
+  "version": 1134,
+  "acc": 0.8171994686126709,
+  "loss": 0.6015585064888,
+  "bytes_up": 299737903976,
+  "bytes_down": 300266216136,
+  "uploads": 11347,
+  "wall_s": 288.74,
+  "val_acc": 0.8293333053588867,
+  "val_loss": 0.5961259603500366,
+  "client_acc_mean": 0.8122260252828126,
+  "client_acc_worst10": 0.6085576952450018,
+  "acc_fast": 0.8421729665100409,
+  "acc_medium": 0.8103466069291579,
+  "acc_slow": 0.7720041593261073
+ },
+ "best_acc": 0.823052704334259,
+ "targets": {},
+ "staleness_hist": {
+  "0": 1244,
+  "1": 6130,
+  "2": 2484,
+  "3": 10,
+  "5": 23,
+  "6": 313,
+  "7": 745,
+  "8": 359,
+  "9": 32
+ },
+ "uploads_per_class": {
+  "fast": 3898,
+  "medium": 5976,
+  "slow": 1473
+ },
+ "num_params": 6603902,
+ "model_mb": 26.415608,
+ "upload_mb_per_client": 26.415608,
+ "mode": "async",
+ "experiment": {
+  "name": "fedbuff",
+  "group": "main2_femnist",
+  "method": "fedbuff"
+ },
+ "seed": 126,
+ "downlink": {
+  "mode": "full",
+  "topk": 1.0,
+  "send": "union",
+  "bits": null,
+  "dispatches": 11367,
+  "dense_downloads": 11367,
+  "mean_download_frac": 1.0,
+  "mean_refresh_density": 0.0
+ }
+}

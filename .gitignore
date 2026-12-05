@@ -1,0 +1,25 @@
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# experiment scratch (the curated logs under results/runs are tracked)
+code/runs/
+code/data/
+code/configs/locked*/
+wandb/
+*.tgz
+*.tar.gz
+
+# latex build products
+*.aux
+*.log
+*.out
+*.blg
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+!paper/main_preview.bbl

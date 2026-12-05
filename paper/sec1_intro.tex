@@ -1,0 +1,87 @@
+\section{Introduction}
+\label{sec:intro}
+
+Federated learning (FL) trains a shared model across clients that never send their
+data~\cite{mcmahan2017fedavg,kairouz2021advances}. Two costs dominate a deployment:
+\emph{waiting}, because a synchronous round advances at the speed of its slowest
+participant, and \emph{communication}, because every participation moves a model-sized
+object across a consumer link. Buffered asynchronous aggregation attacks the first:
+FedBuff~\cite{nguyen2022fedbuff} applies an update as soon as $M$ of them have
+arrived, so fast clients are never held back by slow ones, and later work refines the
+server step under staleness~\cite{wang2024ca2fl,wang2024fadas,xie2019fedasync}.
+Gradient sparsification and quantisation attack the
+second~\cite{konecny2016strategies,stich2018sparsified,alistarh2017qsgd}, usually with
+error feedback (EF) to repair the bias that biased compressors
+introduce~\cite{karimireddy2019ef,stich2020errorfeedback}.
+
+These two lines are almost always combined in one direction only. The client upload is
+compressed; the server broadcast is not. That asymmetry is invisible in the way such
+systems are usually measured, because the reported cost is bytes \emph{uploaded} and the
+reported progress is accuracy per round. It stops being invisible as soon as the
+download is charged in wall-clock time, and then it reverses the conclusion.
+
+\paragraph{The observation that motivates this paper.} In a buffered asynchronous run
+on FEMNIST under a wall-clock model that charges both directions, FedBuff with a dense
+upload moves $599$~GB in total. FedBuff with a top-$K$ upload and error feedback --- the
+standard recipe --- moves $887$~GB, and the quantised bidirectional baseline QAFeL
+moves $847$~GB (Figure~\ref{fig:traffic}a). Compressing the upload made the run
+\emph{more} expensive overall.
+The mechanism is simple: a cheaper upload buys more server steps in the same wall-clock
+budget, and every extra step is another dispatch for which some client pays a full
+model download. Uplink-only compression therefore trades downlink traffic for uplink
+traffic at a bad exchange rate whenever the downlink is the slower or the busier
+direction, which is the normal case on consumer and cellular links.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_traffic}
+\caption{Total traffic actually moved in a $12$~h simulated budget, split into uplink and
+downlink, with the validation score printed above each bar (mean of three seeds).
+(a)~On FEMNIST the four methods are statistically indistinguishable in accuracy, yet
+compressing \emph{only} the upload raises the total from $599$ to $887$~GB: the cheaper
+upload buys more server steps, and every extra step is another full-model download.
+(b)~On CIFAR-100 the same accounting holds while the accuracies differ. In both cases the
+downlink, not the uplink, is where the traffic is.}
+\label{fig:traffic}
+\end{figure}
+
+\paragraph{What is hard about compressing the broadcast.} In a buffered asynchronous
+pipeline a client is dispatched when a slot frees, not on a round boundary, so the
+version it last held is its own and differs from everyone else's. A refresh that is
+correct for one client is stale for another. Sending the latest sparse refresh alone is
+wrong, because a client that missed ten refreshes would never see the coordinates
+updated in the nine it skipped. Sending the refreshes it missed one by one is correct
+but wasteful, because a coordinate touched in several of them is paid for several
+times. Keeping a per-client copy of what each one holds is correct and cheap to compute
+but costs $N$ model copies of server memory, which is exactly what cross-device FL
+cannot afford~\cite{dorfman2023docofl}.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{A downlink mechanism for asynchronous dispatch.} The server keeps one
+public model and one version stamp per coordinate. After each flush it publishes a
+per-tensor top-$K_d$ refresh of the gap between the true and the public model and keeps
+the remainder for the next refresh --- error feedback on the broadcast channel. A
+dispatched client downloads the coordinates whose stamp is newer than the version it
+holds: the \emph{union} of the changes it missed, each coordinate once, never more than
+the dense model. Server state is $O(d)$ beyond the model, with no per-client
+bookkeeping and no log of past updates.
+\item \textbf{One lemma for two memories.} We show that the client EF memory and the
+server public-model gap obey the same recursion, so a single contraction lemma with an
+explicit constant $\Omega(K)=2(1-K)(2-K)/K^2$ bounds both. The resulting non-convex
+analysis is additive: staleness, uplink EF and downlink sparsity contribute three
+separate second-order terms and none of them touches the $O(1/\sqrt{T})$ rate. The
+analysis also predicts, and the experiments confirm, that the optimal downlink sparsity
+is \emph{interior} and moves towards zero as the link asymmetry grows.
+\item \textbf{An evaluation that charges both directions.} Twelve baselines, an equal
+tuning budget of at most $19$ trials per method, a $132$-trial pilot that selects every
+hyper-parameter on a held-out validation set under the same time model, and three seeds
+with paired comparisons. \method\ is first on every seed on CIFAR-10 and CIFAR-100,
+$+0.054$ and $+0.051$ over the strongest bidirectional baseline, with $2.5$--$3\times$
+less total traffic on all three benchmarks.
+\item \textbf{Scope conditions and negative results, stated.} On FEMNIST every method
+ties and the contribution reduces to traffic. The advantage disappears when the downlink
+is fast ($+0.007$ at a $10\times$ asymmetry) and reverses at low concurrency. Adding the
+staleness weights and the exponentially weighted knowledge bank of an earlier design to
+\method\ costs $0.099$ and $0.335$ accuracy respectively; we report both.
+\end{enumerate}

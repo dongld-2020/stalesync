@@ -1,0 +1,61 @@
+{
+ "stop_reason": "max_sim_time",
+ "diverged": false,
+ "sim_time_h": 12.0,
+ "wall_time_s": 206.94829106330872,
+ "server_steps": 425,
+ "uploads": 8500,
+ "dispatches": 11076,
+ "failed": 0,
+ "discarded": 2550,
+ "bytes_up_mb": 224532.668,
+ "bytes_down_mb": 292579.274208,
+ "final": {
+  "time_s": 43200.0,
+  "time_h": 12.0,
+  "version": 425,
+  "acc": 0.8171994686126709,
+  "loss": 0.8414074778556824,
+  "bytes_up": 224532668000,
+  "bytes_down": 292579274208,
+  "uploads": 8500,
+  "wall_s": 206.93,
+  "val_acc": 0.8166666626930237,
+  "val_loss": 0.8963401913642883,
+  "client_acc_mean": 0.8175679189522872,
+  "client_acc_worst10": 0.6517045745935689,
+  "acc_fast": 0.8483690006816943,
+  "acc_medium": 0.8176759602595335,
+  "acc_slow": 0.7710961930900612
+ },
+ "best_acc": 0.8185502290725708,
+ "targets": {},
+ "staleness_hist": {
+  "0": 8500
+ },
+ "uploads_per_class": {
+  "fast": 3309,
+  "medium": 5055,
+  "slow": 136
+ },
+ "num_params": 6603902,
+ "model_mb": 26.415608,
+ "upload_mb_per_client": 26.415608,
+ "mode": "sync",
+ "experiment": {
+  "name": "fedavgm",
+  "group": "main2_femnist",
+  "method": "fedavgm"
+ },
+ "seed": 126,
+ "downlink": {
+  "mode": "full",
+  "topk": 1.0,
+  "send": "union",
+  "bits": null,
+  "dispatches": 0,
+  "dense_downloads": 0,
+  "mean_download_frac": 0.0,
+  "mean_refresh_density": 0.0
+ }
+}

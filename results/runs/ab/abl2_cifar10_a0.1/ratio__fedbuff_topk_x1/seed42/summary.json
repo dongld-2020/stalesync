@@ -1,0 +1,78 @@
+{
+ "stop_reason": "max_sim_time",
+ "diverged": false,
+ "sim_time_h": 12.0,
+ "wall_time_s": 1226.881395816803,
+ "server_steps": 625,
+ "uploads": 6257,
+ "dispatches": 6277,
+ "failed": 0,
+ "discarded": 0,
+ "bytes_up_mb": 55933.875856,
+ "bytes_down_mb": 280555.837896,
+ "final": {
+  "time_s": 43200.0,
+  "time_h": 12.0,
+  "version": 625,
+  "acc": 0.4203999936580658,
+  "loss": 1.6698135137557983,
+  "bytes_up": 55933875856,
+  "bytes_down": 280555837896,
+  "uploads": 6257,
+  "wall_s": 1226.0,
+  "val_acc": 0.4193999767303467,
+  "val_loss": 1.6912826299667358,
+  "client_acc_mean": 0.4438916678849382,
+  "client_acc_worst10": 0.03304951525894508,
+  "acc_medium": 0.4369287729875607,
+  "acc_fast": 0.4700664508806173,
+  "acc_slow": 0.4220367306348633
+ },
+ "best_acc": 0.43689998984336853,
+ "targets": {},
+ "staleness_hist": {
+  "0": 821,
+  "1": 3206,
+  "2": 1318,
+  "3": 65,
+  "4": 5,
+  "5": 50,
+  "6": 278,
+  "7": 299,
+  "8": 132,
+  "9": 60,
+  "10": 12,
+  "11": 2,
+  "12": 2
+ },
+ "uploads_per_class": {
+  "fast": 2191,
+  "medium": 3231,
+  "slow": 835
+ },
+ "num_params": 11173962,
+ "model_mb": 44.695848,
+ "upload_mb_per_client": 8.939408,
+ "mode": "async",
+ "experiment": {
+  "name": "ratio__fedbuff_topk_x1",
+  "group": "abl2_cifar10_a0.1",
+  "method": "fedbuff_topk",
+  "ablation": {
+   "factor": "ratio",
+   "arm": "fedbuff_topk_x1",
+   "method": "fedbuff_topk"
+  }
+ },
+ "seed": 42,
+ "downlink": {
+  "mode": "full",
+  "topk": 1.0,
+  "send": "union",
+  "bits": null,
+  "dispatches": 6277,
+  "dense_downloads": 6277,
+  "mean_download_frac": 1.0,
+  "mean_refresh_density": 0.0
+ }
+}

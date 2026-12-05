@@ -1,0 +1,92 @@
+{
+ "stop_reason": "max_sim_time",
+ "diverged": false,
+ "sim_time_h": 12.0,
+ "wall_time_s": 1236.766933441162,
+ "server_steps": 2806,
+ "uploads": 28062,
+ "dispatches": 28082,
+ "failed": 0,
+ "discarded": 0,
+ "bytes_up_mb": 148256.260416,
+ "bytes_down_mb": 741803.103856,
+ "final": {
+  "time_s": 43200.0,
+  "time_h": 12.0,
+  "version": 2806,
+  "acc": 0.8516360521316528,
+  "loss": 0.7327670454978943,
+  "bytes_up": 148256260416,
+  "bytes_down": 741803103856,
+  "uploads": 28062,
+  "wall_s": 1236.75,
+  "val_acc": 0.8386666774749756,
+  "val_loss": 0.8059075474739075,
+  "client_acc_mean": 0.8529261812834068,
+  "client_acc_worst10": 0.7077716105814578,
+  "acc_medium": 0.8439165376310183,
+  "acc_fast": 0.863063992657157,
+  "acc_slow": 0.8602435733537523
+ },
+ "best_acc": 0.8619453310966492,
+ "targets": {},
+ "staleness_hist": {
+  "0": 3254,
+  "1": 14667,
+  "2": 6326,
+  "3": 92,
+  "4": 2,
+  "5": 140,
+  "6": 1100,
+  "7": 1617,
+  "8": 728,
+  "9": 127,
+  "10": 6,
+  "11": 1
+ },
+ "uploads_per_class": {
+  "fast": 9604,
+  "medium": 14736,
+  "slow": 3722
+ },
+ "num_params": 6603902,
+ "model_mb": 26.415608,
+ "upload_mb_per_client": 5.283168,
+ "mode": "async",
+ "experiment": {
+  "name": "fedbuff_topk__lr0.03",
+  "group": "pilot_femnist",
+  "method": "fedbuff_topk",
+  "pilot": {
+   "method": "fedbuff_topk",
+   "trial": "lr0.03",
+   "server": {
+    "strategy": {
+     "name": "fedbuff",
+     "params": {
+      "buffer_size": 10,
+      "server_lr": 1.0,
+      "server_momentum": 0.0,
+      "staleness_form": "none"
+     }
+    },
+    "compression": {
+     "topk": 0.1,
+     "error_feedback": true
+    }
+   },
+   "lr": 0.03
+  }
+ },
+ "seed": 42,
+ "downlink": {
+  "mode": "full",
+  "topk": 1.0,
+  "send": "union",
+  "bits": null,
+  "dispatches": 28082,
+  "dense_downloads": 28082,
+  "mean_download_frac": 1.0,
+  "mean_refresh_density": 0.0
+ }
+}

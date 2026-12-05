@@ -1,0 +1,73 @@
+{
+ "stop_reason": "max_sim_time",
+ "diverged": false,
+ "sim_time_h": 12.0,
+ "wall_time_s": 967.8188571929932,
+ "server_steps": 3579,
+ "uploads": 35796,
+ "dispatches": 35816,
+ "failed": 0,
+ "discarded": 0,
+ "bytes_up_mb": 118200.074412,
+ "bytes_down_mb": 729031.292878,
+ "final": {
+  "time_s": 43200.0,
+  "time_h": 12.0,
+  "version": 3579,
+  "acc": 0.8534289598464966,
+  "loss": 0.6349783539772034,
+  "bytes_up": 118200074412,
+  "bytes_down": 729031292878,
+  "uploads": 35796,
+  "wall_s": 967.8,
+  "val_acc": 0.8446666598320007,
+  "val_loss": 0.7108089923858643,
+  "client_acc_mean": 0.8549357393762479,
+  "client_acc_worst10": 0.6835240563530036,
+  "acc_medium": 0.8546436958706206,
+  "acc_fast": 0.8508930096180124,
+  "acc_slow": 0.8617299427776686
+ },
+ "best_acc": 0.8597041368484497,
+ "targets": {},
+ "staleness_hist": {
+  "0": 5607,
+  "1": 17999,
+  "2": 7327,
+  "3": 286,
+  "4": 5,
+  "5": 60,
+  "6": 576,
+  "7": 1684,
+  "8": 1518,
+  "9": 573,
+  "10": 134,
+  "11": 19,
+  "12": 2
+ },
+ "uploads_per_class": {
+  "fast": 12450,
+  "medium": 18776,
+  "slow": 4570
+ },
+ "num_params": 6603902,
+ "model_mb": 26.415608,
+ "upload_mb_per_client": 3.302047,
+ "mode": "async",
+ "experiment": {
+  "name": "qafel",
+  "group": "main2_femnist",
+  "method": "qafel"
+ },
+ "seed": 42,
+ "downlink": {
+  "mode": "qafel",
+  "topk": 1.0,
+  "send": "union",
+  "bits": 4,
+  "dispatches": 35816,
+  "dense_downloads": 18823,
+  "mean_download_frac": 0.7705635785449478,
+  "mean_refresh_density": 1.0
+ }
+}

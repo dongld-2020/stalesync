@@ -1,0 +1,132 @@
+\section{Method}
+\label{sec:method}
+
+\subsection{Setting and cost model}
+
+$N$ clients hold local objectives $F_k$ and the global objective is
+$F(w)=\sum_kp_kF_k(w)$. A server keeps a model $w$ and dispatches work to at most $C$
+clients at a time (the \emph{concurrency}). When a slot frees, an idle client is
+dispatched; it downloads what it needs, runs $E$ local SGD steps and uploads. The server
+buffers arrivals and steps when $M$ of them are present; a client contributes at most one
+entry per buffer. Entry $i$ of buffer $\mathcal B_t$ was produced from the model version
+$v_i=t-\tau_i$, where $\tau_i$ is its \emph{staleness}.
+
+One participation of client $k$ costs, in wall-clock seconds,
+\begin{equation}
+\label{eq:time}
+t_k=\underbrace{\frac{8\,b^{\mathrm{dn}}_k}{B^{\mathrm{dn}}_k}+\ell}_{\text{download}}
++\underbrace{c\,E_k\,m_k\,e^{\sigma z}}_{\text{compute}}
++\underbrace{\frac{8\,b^{\mathrm{up}}_k}{B^{\mathrm{up}}_k}+\ell}_{\text{upload}},\qquad z\sim\mathcal N(0,1),
+\end{equation}
+with $b^{\mathrm{dn}}_k,b^{\mathrm{up}}_k$ the bytes actually moved, $B_k$ the client's
+bandwidths, $m_k$ a device-speed multiplier and $\ell$ a latency. Charging
+$b^{\mathrm{dn}}_k$ --- rather than assuming the broadcast is free or amortised over a
+multicast medium --- is what makes the downlink a design variable rather than an
+afterthought. Every method in Section~\ref{sec:exp} is charged under the same model.
+
+\subsection{\method}
+
+The server keeps the true model $w$, a \emph{public model} $\hat x$ that the clients also
+hold, and one version stamp $\mathrm{st}[j]$ per coordinate $j$. Initially
+$w^0=\hat x^0$ and all stamps are zero. Write $\Cu,\Cd$ for per-tensor top-$K$ operators
+with densities $K_u,K_d$.
+
+\paragraph{Client.} A client dispatched at version $t$ trains from $\hat x^t$ and uploads
+a sparsified, error-compensated update:
+\begin{equation}
+\label{eq:client}
+\Delta_i=y_i^{E}-\hat x^{v_i},\qquad
+S_i=\Cu(\Delta_i+e_{k_i}),\qquad
+e_{k_i}\leftarrow(I-\Cu)(\Delta_i+e_{k_i}).
+\end{equation}
+
+\paragraph{Server flush.} With the plain FedBuff average,
+\begin{equation}
+\label{eq:server}
+d^t=\frac1M\sum_{i\in\mathcal B_t}S_i,\qquad w^{t+1}=w^t+d^t .
+\end{equation}
+
+\paragraph{Public refresh.} The server then publishes the largest part of the gap and
+keeps the rest:
+\begin{equation}
+\label{eq:refresh}
+u^t=\Cd\!\left(w^{t+1}-\hat x^t\right),\qquad
+\hat x^{t+1}=\hat x^t+u^t,\qquad
+\mathrm{st}[j]\leftarrow t+1\ \ \text{for } j\in\mathrm{supp}(u^t).
+\end{equation}
+Writing $z^t:=w^t-\hat x^t$ for the \emph{public gap}, \eqref{eq:server} and
+\eqref{eq:refresh} give
+\begin{equation}
+\label{eq:gap}
+z^{t+1}=(I-\Cd)(z^t+d^t),
+\end{equation}
+the same recursion as the client memory in \eqref{eq:client}: the server runs error
+feedback on the broadcast channel. Nothing is discarded; a coordinate that is not sent
+stays in the gap and competes again at the next refresh.
+
+\paragraph{Staleness-billed download.} Figure~\ref{fig:mechanism} summarises what follows.
+A client that holds the public model of version
+$v$ and is dispatched at version $t$ needs exactly the coordinates
+$\{j:\mathrm{st}[j]>v\}$, with their current values $\hat x^t[j]$. This is the
+\emph{union} of the supports of the refreshes $u^v,\dots,u^{t-1}$: a coordinate changed
+in several of them is sent once, with its newest value. The cost is
+\begin{equation}
+\label{eq:dlbytes}
+b^{\mathrm{dn}}=\min\Big\{4d,\ \ n(4+4),\ \ 4n+\lceil d/8\rceil\Big\},\qquad n=|\{j:\mathrm{st}[j]>v\}|,
+\end{equation}
+choosing per message between the dense model, an index/value list and a bitmap plus
+values. A client's first download is dense. The download therefore grows with that
+client's own gap and never exceeds the model.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_mechanism}
+\caption{The downlink mechanism. (a)~After each flush the server publishes a top-$K_d$
+part of the gap $w^{t+1}-\hat x^{t}$, keeps the remainder in the gap --- error feedback on
+the broadcast channel, \eqref{eq:gap} --- and stamps the coordinates it just sent with the
+new version. (b)~A dispatched client is sent the coordinates whose stamp is newer than the
+version it holds. A client that participated recently pays almost nothing; one that has
+been away pays for the union of what it missed, each coordinate once, and never more than
+the dense model. The server keeps one public model and one stamp array, with no per-client
+state and no log of past refreshes.}
+\label{fig:mechanism}
+\end{figure}
+
+\paragraph{Server state.} One public model and one stamp array: $O(d)$ beyond $w$, with
+no per-client state and no log of past refreshes. This is the point of the stamps. The
+alternative that keeps correctness without per-client state --- store the last $c$
+refreshes and replay the ones a client missed --- costs $c$ sparse model copies and
+charges a repeatedly updated coordinate once per refresh; we implement it as the
+\textsc{log} ablation in Section~\ref{sec:ablation} and it is $26\%$ more expensive in
+bytes and $0.038$ worse in accuracy.
+
+\begin{algorithm}[t]
+\caption{\method\ (server side; client side is \eqref{eq:client})}
+\label{alg:main}
+\begin{algorithmic}[1]
+\State $w\gets w^0$; $\hat x\gets w^0$; $\mathrm{st}\gets\mathbf 0$; $t\gets0$; buffer $\mathcal B\gets\emptyset$
+\While{time budget not exhausted}
+  \If{a slot is free and client $k$ is eligible}
+     \State send $\{(j,\hat x[j]):\mathrm{st}[j]>v_k\}$ (dense if $k$ is new); $v_k\gets t$
+     \State dispatch $k$ to train from $\hat x$
+  \EndIf
+  \If{an upload $S_i$ arrives} $\mathcal B\gets\mathcal B\cup\{S_i\}$ \EndIf
+  \If{$|\mathcal B|=M$}
+     \State $w\gets w+\frac1M\sum_{i\in\mathcal B}S_i$; \ $t\gets t+1$; \ $\mathcal B\gets\emptyset$
+     \State $u\gets\Cd(w-\hat x)$; \ $\hat x[\mathrm{supp}(u)]\gets w[\mathrm{supp}(u)]$; \ $\mathrm{st}[\mathrm{supp}(u)]\gets t$
+  \EndIf
+\EndWhile
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{What the design deliberately leaves out}
+
+Earlier versions of this work weighted buffer entries by a staleness discount
+$(1+\tau)^{-a}$ and by a loss-based quality signal, and smoothed the server step with an
+exponentially weighted knowledge bank. All three are removed. Empirically they cost
+accuracy once error feedback is present (Section~\ref{sec:ablation}: $-0.099$ and
+$-0.335$). Theoretically, uniform $1/M$ weights are what make the virtual-iterate
+identity of Lemma~\ref{ss:lem:virtual} exact: a client's memory must enter the trajectory
+with the same coefficient at the step that creates it and at the step that redeems it,
+and staleness- or loss-dependent weights break that. The simplest server step is also the
+one the analysis can carry.

@@ -1,0 +1,22 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+Charging the download changes what communication efficiency means in buffered
+asynchronous federated learning. Compressing only the uplink can increase the total
+traffic of a run, because cheaper uploads buy more server steps and every step makes some
+client pay for a model again. \method\ compresses both directions: the server keeps a
+public model, publishes a sparse refresh of the gap and retains what it did not send,
+and a version stamp per coordinate lets a returning client fetch exactly the union of the
+changes it missed, with $O(d)$ server state. The client memory and the server gap are the
+same object, which gives one lemma, an additive error decomposition, an unaffected
+$O(1/\sqrt T)$ rate and a prediction --- an interior optimal downlink sparsity that moves
+with the link asymmetry --- that the experiments confirm. Against twelve baselines under
+an equal tuning budget, the method is first on every seed on CIFAR-10 and CIFAR-100 and
+uses $2.5$--$3\times$ less traffic on all three benchmarks, while on FEMNIST, where the
+link does not bind, it is one of seven indistinguishable methods.
+
+The open directions follow from the limitations. The early-phase deficit asks for a
+warm-start that is cheaper than a dense first download. The client-side residual asks
+whether a lower-precision or structured memory preserves the benefit. And the fact that
+the advantage vanishes at a $10\times$ downlink suggests a controller that adapts $K_d$ to
+the measured asymmetry instead of fixing it, which the analysis already describes.

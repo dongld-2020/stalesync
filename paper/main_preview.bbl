@@ -1,0 +1,173 @@
+\begin{thebibliography}{22}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[McMahan et~al.(2017)McMahan, Moore, Ramage, Hampson, and
+  Arcas]{mcmahan2017fedavg}
+Brendan McMahan, Eider Moore, Daniel Ramage, Seth Hampson, and Blaise
+  Ag{\"u}era~y Arcas.
+\newblock Communication-efficient learning of deep networks from decentralized
+  data.
+\newblock In \emph{Proceedings of the 20th International Conference on
+  Artificial Intelligence and Statistics (AISTATS)}, pages 1273--1282, 2017.
+
+\bibitem[Kairouz et~al.(2021)Kairouz, McMahan, et~al.]{kairouz2021advances}
+Peter Kairouz, H.~Brendan McMahan, et~al.
+\newblock Advances and open problems in federated learning.
+\newblock \emph{Foundations and Trends in Machine Learning}, 14\penalty0
+  (1--2):\penalty0 1--210, 2021.
+\newblock \doi{10.1561/2200000083}.
+
+\bibitem[Nguyen et~al.(2022)Nguyen, Malik, Zhan, Yousefpour, Rabbat, Malek, and
+  Huba]{nguyen2022fedbuff}
+John Nguyen, Kshitiz Malik, Hongyuan Zhan, Ashkan Yousefpour, Michael Rabbat,
+  Mani Malek, and Dzmitry Huba.
+\newblock Federated learning with buffered asynchronous aggregation.
+\newblock In \emph{Proceedings of the 25th International Conference on
+  Artificial Intelligence and Statistics (AISTATS)}, pages 3581--3607, 2022.
+
+\bibitem[Wang et~al.(2024{\natexlab{a}})Wang, Cao, Wu, Chen, and
+  Chen]{wang2024ca2fl}
+Yujia Wang, Yuanpu Cao, Jingcheng Wu, Rubing Chen, and Jinghui Chen.
+\newblock Tackling the data heterogeneity in asynchronous federated learning
+  with cached update calibration.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024{\natexlab{a}}.
+
+\bibitem[Wang et~al.(2024{\natexlab{b}})Wang, Wang, Lu, and
+  Chen]{wang2024fadas}
+Yujia Wang, Shiqiang Wang, Songtao Lu, and Jinghui Chen.
+\newblock {FADAS}: Towards federated adaptive asynchronous optimization.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning (ICML)}, 2024{\natexlab{b}}.
+
+\bibitem[Xie et~al.(2019)Xie, Koyejo, and Gupta]{xie2019fedasync}
+Cong Xie, Sanmi Koyejo, and Indranil Gupta.
+\newblock Asynchronous federated optimization.
+\newblock In \emph{NeurIPS Workshop on Optimization for Machine Learning},
+  2019.
+\newblock arXiv:1903.03934.
+
+\bibitem[Kone{\v{c}}n{\'y} et~al.(2016)Kone{\v{c}}n{\'y}, McMahan, Yu,
+  Richt{\'a}rik, Suresh, and Bacon]{konecny2016strategies}
+Jakub Kone{\v{c}}n{\'y}, H.~Brendan McMahan, Felix~X. Yu, Peter Richt{\'a}rik,
+  Ananda~Theertha Suresh, and Dave Bacon.
+\newblock Federated learning: Strategies for improving communication
+  efficiency.
+\newblock \emph{arXiv preprint arXiv:1610.05492}, 2016.
+
+\bibitem[Stich et~al.(2018)Stich, Cordonnier, and Jaggi]{stich2018sparsified}
+Sebastian~U. Stich, Jean-Baptiste Cordonnier, and Martin Jaggi.
+\newblock Sparsified {SGD} with memory.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2018.
+
+\bibitem[Alistarh et~al.(2017)Alistarh, Grubic, Li, Tomioka, and
+  Vojnovic]{alistarh2017qsgd}
+Dan Alistarh, Demjan Grubic, Jerry Li, Ryota Tomioka, and Milan Vojnovic.
+\newblock {QSGD}: Communication-efficient {SGD} via gradient quantization and
+  encoding.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2017.
+
+\bibitem[Karimireddy et~al.(2019)Karimireddy, Rebjock, Stich, and
+  Jaggi]{karimireddy2019ef}
+Sai~Praneeth Karimireddy, Quentin Rebjock, Sebastian~U. Stich, and Martin
+  Jaggi.
+\newblock Error feedback fixes {SignSGD} and other gradient compression
+  schemes.
+\newblock In \emph{Proceedings of the 36th International Conference on Machine
+  Learning (ICML)}, pages 3252--3261, 2019.
+
+\bibitem[Stich and Karimireddy(2020)]{stich2020errorfeedback}
+Sebastian~U. Stich and Sai~Praneeth Karimireddy.
+\newblock The error-feedback framework: Better rates for {SGD} with delayed
+  gradients and compressed updates.
+\newblock \emph{Journal of Machine Learning Research}, 21\penalty0
+  (237):\penalty0 1--36, 2020.
+
+\bibitem[Dorfman et~al.(2023)Dorfman, Vargaftik, Ben-Itzhak, and
+  Levy]{dorfman2023docofl}
+Ron Dorfman, Shay Vargaftik, Yaniv Ben-Itzhak, and Kfir~Y. Levy.
+\newblock {DoCoFL}: Downlink compression for cross-device federated learning.
+\newblock In \emph{Proceedings of the 40th International Conference on Machine
+  Learning (ICML)}, volume 202 of \emph{PMLR}, 2023.
+
+\bibitem[Islam et~al.(2025)Islam, Javaherian, Xu, Yuan, Chen, and
+  Tzeng]{islam2025seafl}
+Md~Sirajul Islam, Simin Javaherian, Fei Xu, Xu~Yuan, Li~Chen, and Nian-Feng
+  Tzeng.
+\newblock {SEAFL}: Enhancing efficiency in semi-asynchronous federated learning
+  through adaptive aggregation and selective training.
+\newblock In \emph{IEEE International Parallel and Distributed Processing
+  Symposium (IPDPS)}, 2025.
+
+\bibitem[Yang et~al.(2025)Yang, Hou, and Wu]{yang2025asynflc}
+Diying Yang, Yingwei Hou, and Weigang Wu.
+\newblock Analysis of asynchronous federated learning: Unraveling the
+  interactions between gradient compression, delay and data heterogeneity.
+\newblock \emph{arXiv preprint arXiv:2504.19903}, 2025.
+
+\bibitem[Amiri et~al.(2020)Amiri, G{\"u}nd{\"u}z, Kulkarni, and
+  Poor]{amiri2020quantizedglobal}
+Mohammad~Mohammadi Amiri, Deniz G{\"u}nd{\"u}z, Sanjeev~R. Kulkarni, and
+  H.~Vincent Poor.
+\newblock Federated learning with quantized global model updates.
+\newblock \emph{arXiv preprint arXiv:2006.10672}, 2020.
+
+\bibitem[Philippenko and Dieuleveut(2021)]{philippenko2021mcm}
+Constantin Philippenko and Aymeric Dieuleveut.
+\newblock Preserved central model for faster bidirectional compression in
+  distributed settings.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2021.
+
+\bibitem[Gruntkowska et~al.(2022)Gruntkowska, Tyurin, and
+  Richt{\'a}rik]{gruntkowska2022ef21p}
+Kaja Gruntkowska, Alexander Tyurin, and Peter Richt{\'a}rik.
+\newblock {EF21-P} and friends: Improved theoretical communication complexity
+  for distributed optimization with bidirectional compression.
+\newblock \emph{arXiv preprint arXiv:2209.15218}, 2022.
+
+\bibitem[Egger et~al.(2025)Egger, Bitar, Wachter-Zeh, Weinberger, and
+  G{\"u}nd{\"u}z]{egger2025bicompfl}
+Maximilian Egger, Rawad Bitar, Antonia Wachter-Zeh, Nir Weinberger, and Deniz
+  G{\"u}nd{\"u}z.
+\newblock {BiCompFL}: Stochastic federated learning with bi-directional
+  compression.
+\newblock \emph{arXiv preprint arXiv:2502.00206}, 2025.
+
+\bibitem[Ortega and Jafarkhani(2023)]{ortega2023qafel}
+Tomas Ortega and Hamid Jafarkhani.
+\newblock Asynchronous federated learning with bidirectional quantized
+  communications and buffered aggregation.
+\newblock In \emph{ICML Workshop on Federated Learning and Analytics in
+  Practice}, 2023.
+\newblock arXiv:2308.00263.
+
+\bibitem[Ortega and Jafarkhani(2024)]{ortega2024qafel}
+Tomas Ortega and Hamid Jafarkhani.
+\newblock Quantized and asynchronous federated learning.
+\newblock \emph{arXiv preprint arXiv:2410.00242}, 2024.
+
+\bibitem[He et~al.(2023)He, Yan, Wu, Wang, L{\'e}cuyer, and
+  Beschastnikh]{he2023gluefl}
+Shiqi He, Qifan Yan, Feijie Wu, Lanjun Wang, Mathias L{\'e}cuyer, and Ivan
+  Beschastnikh.
+\newblock {GlueFL}: Reconciling client sampling and model masking for bandwidth
+  efficient federated learning.
+\newblock In \emph{Proceedings of Machine Learning and Systems (MLSys)}, 2023.
+
+\bibitem[Sattler et~al.(2020)Sattler, Wiedemann, M{\"u}ller, and
+  Samek]{sattler2019stc}
+Felix Sattler, Simon Wiedemann, Klaus-Robert M{\"u}ller, and Wojciech Samek.
+\newblock Robust and communication-efficient federated learning from non-{IID}
+  data.
+\newblock \emph{IEEE Transactions on Neural Networks and Learning Systems},
+  31\penalty0 (9):\penalty0 3400--3413, 2020.
+\newblock \doi{10.1109/TNNLS.2019.2944481}.
+
+\end{thebibliography}

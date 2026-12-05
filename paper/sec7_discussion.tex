@@ -1,0 +1,64 @@
+\section{Discussion and limitations}
+\label{sec:limits}
+
+\paragraph{When the method helps, and when it does not.} The gain is a function of how
+binding the broadcast is. It is largest when the downlink is slow relative to the uplink,
+when the model is large enough that a download costs real time, and when the task has not
+saturated inside the budget. CIFAR-10 and CIFAR-100 with ResNet-18 satisfy all three;
+FEMNIST with the LEAF CNN satisfies none, and there \method\ is simply one of seven
+indistinguishable methods that happens to move a third of the traffic. We prefer to state
+this boundary than to average it away.
+
+\paragraph{Concurrency.} The public model has to be refreshed often enough to repay the
+coordinates it withholds, and the refresh rate is the server-step rate, which scales with
+concurrency. At $C=10$ \method\ \emph{loses} to QAFeL ($0.416$ against $0.477$); at
+$C=20$ it leads by $0.057$ and at $C=40$ by $0.137$. A deployment with few simultaneous
+clients should not use this mechanism.
+
+\paragraph{The early phase.} On CIFAR-10, QAFeL is ahead for roughly the first seven
+hours (at $4$~h, $0.385$ against $0.326$) and \method\ overtakes afterwards. A client's
+first download is dense and the public model lags while the stamps fill in, so the
+mechanism pays its cost before it earns anything. Reporting a single end-of-budget number
+would hide this, which is why we report time-to-target at several targets.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_fairness}
+\caption{Who receives the accuracy, on CIFAR-100 (three seeds, error bars one standard
+deviation). The ordering of the methods is the same on the central test set, on the slow
+device class and on the worst decile of clients, and the gap between the central and the
+worst-decile bar is of similar size for all of them: the method moves the whole
+distribution rather than redistributing within it.}
+\label{fig:fairness}
+\end{figure}
+
+\paragraph{Fairness.} We claim no fairness benefit (Figure~\ref{fig:fairness}). Against QAFeL the slow-device gain is
+$+0.040\pm0.052$ with one seed negative, which is not a difference. Against uplink-only
+top-$K$ with EF the slow-device gain is real ($+0.061\pm0.035$), but the accuracy of the
+worst $10\%$ of clients is \emph{lower} ($-0.044\pm0.084$): the tail client is helped by
+receiving the whole model. A deployment that cares most about its weakest clients should
+weigh that.
+
+\paragraph{Client memory.} Error feedback requires each client to keep a residual the
+size of the model --- $45$~MB for ResNet-18, $26$~MB for the LEAF CNN. QAFeL requires
+none. In deployment this is a per-device storage cost that may be unacceptable on small
+hardware; in our simulator, which holds every client's residual in one process, it is a
+hard ceiling, and it is why the $N=200$ arm could not be run for the two error-feedback
+methods ($200\times11.2\mathrm{M}\times4$~B $=9$~GB on a machine with $11$~GB free) while
+QAFeL completed. We report the failure rather than omitting the arm.
+
+\paragraph{What the theory does and does not deliver.} The analysis gives the error
+decomposition, the unaffected $O(1/\sqrt T)$ rate and two monotonicity predictions that
+the experiments confirm. It does not give a usable numerical guarantee: at our
+hyper-parameters the second-order constant is of order $10^8$ (Remark~\ref{ss:rem:vacuous}).
+The loosest step is the $(N/M)^2$ factor in the error-feedback offset, which a sharper
+argument exploiting $\sum_k\pi_k=M$ should remove.
+
+\paragraph{Threats to validity.} All results come from a discrete-event simulator, not a
+deployment; the device model (three classes, log-normal jitter, a $4\times$ downlink
+asymmetry) is a stylised choice, which is why we sweep the asymmetry rather than fix it.
+Our QAFeL baseline uses a deterministic quantiser satisfying that paper's own contraction
+assumption rather than the QSGD of its experiments, for the reason given in
+Section~\ref{sec:exp}; \res{a bucketed-QSGD robustness check is pending and will be reported here.} Single-seed numbers are reported for the
+ablation sweeps, where effects are large relative to the seed spread, and three seeds
+wherever a difference is claimed.
