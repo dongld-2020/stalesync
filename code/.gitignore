@@ -1,0 +1,7 @@
+runs/
+data/
+results/
+__pycache__/
+*.pyc
+.pytest_cache/
+stalebank_logs_*.tar.gz

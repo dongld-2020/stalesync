@@ -1,0 +1,20 @@
+_base_: [../../proto/base.yaml]
+strategy:
+  name: fedprox
+  params: {server_lr: 1.0, weighting: samples}
+client: {prox_mu: 0.1, lr: 0.1}
+compression: {topk: 1.0, error_feedback: false}
+data: {val_size: 150}
+experiment:
+  name: fedprox__mu0.1__lr0.1
+  group: pilot_proto
+  method: fedprox
+  pilot:
+    method: fedprox
+    trial: mu0.1__lr0.1
+    server:
+      client: {prox_mu: 0.1}
+    lr: 0.1
+seed: 42
+run: {max_sim_time_h: 1.0, eval_interval_h: 0.05, client_eval_every: 0, align_every: 0, log_steps: false}
+backend: {device: cpu}

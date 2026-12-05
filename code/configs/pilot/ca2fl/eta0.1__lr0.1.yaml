@@ -1,0 +1,17 @@
+_base_: [../../datasets/cifar10_a0.1.yaml, ../../methods/ca2fl.yaml]
+experiment:
+  name: ca2fl__eta0.1__lr0.1
+  group: pilot_cifar10_a0.1
+  method: ca2fl
+  pilot:
+    method: ca2fl
+    trial: eta0.1__lr0.1
+    server:
+      strategy:
+        params: {server_lr: 0.1}
+    lr: 0.1
+seed: 42
+run: {max_sim_time_h: 12.0, eval_interval_h: 0.25, client_eval_every: 0, align_every: 0, log_steps: false}
+strategy:
+  params: {server_lr: 0.1}
+client: {lr: 0.1}

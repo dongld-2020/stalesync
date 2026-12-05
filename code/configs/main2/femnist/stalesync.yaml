@@ -1,0 +1,21 @@
+# stage 2: femnist, server config locked on CIFAR-10, lr from the FEMNIST lr pilot
+_base_: [../../datasets/femnist.yaml, ../../methods/fedbuff.yaml]
+experiment: {name: stalesync, group: main2_femnist, method: stalesync}
+run: {max_sim_time_h: 12.0, eval_interval_h: 0.25, client_eval_every: 4, align_every: 0, log_steps: true}
+system:
+  include_download_time: true
+  deadline_s: 720.0
+  device_classes:
+  - {name: fast, compute_mult: 1.0, bandwidth_mbps: 10.0, down_bandwidth_mbps: 40.0, share: 0.3}
+  - {name: medium, compute_mult: 3.0, bandwidth_mbps: 5.0, down_bandwidth_mbps: 20.0, share: 0.5}
+  - {name: slow, compute_mult: 10.0, bandwidth_mbps: 1.0, down_bandwidth_mbps: 4.0, share: 0.2}
+compression:
+  ef_offload: true
+  topk: 0.02
+  error_feedback: true
+  downlink: {mode: sync, topk: 0.01}
+strategy:
+  name: fedbuff
+  params: {buffer_size: 10, server_lr: 1.0, server_momentum: 0.0, staleness_form: none}
+client: {lr: 0.1}
+data: {femnist_writers: 100, val_size: 1500}

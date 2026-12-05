@@ -1,0 +1,4 @@
+strategy:
+  name: fadas
+  params: {buffer_size: 10, server_lr: 0.001, beta1: 0.9, beta2: 0.99, eps: 1.0e-08, tau_c: 1, delay_adaptive: true}
+compression: {topk: 1.0, error_feedback: false}

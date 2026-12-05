@@ -1,0 +1,5 @@
+strategy:
+  name: fedprox
+  params: {server_lr: 1.0, weighting: samples}
+client: {prox_mu: 0.01}
+compression: {topk: 1.0, error_feedback: false}

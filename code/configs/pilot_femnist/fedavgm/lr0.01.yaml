@@ -1,0 +1,27 @@
+# FEMNIST lr pilot, server config locked on CIFAR-10 (locked2/fedavgm.yaml)
+_base_: [../../datasets/femnist.yaml, ../../methods/fedavgm.yaml]
+experiment:
+  name: fedavgm__lr0.01
+  group: pilot_femnist
+  method: fedavgm
+  pilot:
+    method: fedavgm
+    trial: lr0.01
+    server:
+      strategy:
+        params: {server_momentum: 0.9}
+    lr: 0.01
+run: {max_sim_time_h: 12.0, eval_interval_h: 0.25, client_eval_every: 0, align_every: 0, log_steps: false}
+system:
+  include_download_time: true
+  deadline_s: 720.0
+  device_classes:
+  - {name: fast, compute_mult: 1.0, bandwidth_mbps: 10.0, down_bandwidth_mbps: 40.0, share: 0.3}
+  - {name: medium, compute_mult: 3.0, bandwidth_mbps: 5.0, down_bandwidth_mbps: 20.0, share: 0.5}
+  - {name: slow, compute_mult: 10.0, bandwidth_mbps: 1.0, down_bandwidth_mbps: 4.0, share: 0.2}
+compression: {ef_offload: true}
+strategy:
+  params: {server_momentum: 0.9}
+client: {lr: 0.01}
+data: {femnist_writers: 100, val_size: 1500}
+seed: 42

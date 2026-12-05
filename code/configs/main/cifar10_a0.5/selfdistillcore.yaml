@@ -1,0 +1,3 @@
+_base_: [../../datasets/cifar10_a0.5.yaml, ../../methods/selfdistillcore.yaml, ../../locked/selfdistillcore.yaml,
+  ../../locked/selfdistillcore__lr.yaml]
+experiment: {name: selfdistillcore, group: cifar10_a0.5, method: selfdistillcore}

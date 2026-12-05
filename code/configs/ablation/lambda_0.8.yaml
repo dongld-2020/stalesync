@@ -1,0 +1,8 @@
+_base_: [../datasets/cifar10_a0.1.yaml, ../methods/stalebank.yaml, ../locked/stalebank.yaml, ../locked/stalebank__lr.yaml]
+experiment:
+  name: lambda_0.8
+  group: ablation_cifar10_a0.1
+  method: stalebank
+  ablation: {factor: lambda, value: '0.8', default: null}
+strategy:
+  params: {l_init: 0.8, l_final: 0.8, gamma: 0.0}

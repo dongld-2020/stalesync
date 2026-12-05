@@ -1,0 +1,9 @@
+_base_: [../datasets/cifar10_a0.1.yaml, ../methods/stalebank.yaml, ../locked/stalebank.yaml, ../locked/stalebank__lr.yaml]
+experiment:
+  name: special_eq_fedbuff
+  group: ablation_cifar10_a0.1
+  method: stalebank
+  ablation: {factor: special, value: eq_fedbuff, default: null}
+strategy:
+  params: {a: 0.0, quality: 'off', l_init: 0.0, l_final: 0.0, gamma: 0.0}
+compression: {topk: 1.0}

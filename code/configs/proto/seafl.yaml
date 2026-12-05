@@ -1,0 +1,4 @@
+_base_: base.yaml
+experiment: {name: seafl, method: seafl}
+compression: {topk: 1.0}
+strategy: {name: seafl, params: {buffer_size: 5, alpha: 3.0, beta: 10.0, mu: 1.0, theta: 0.8}}

@@ -1,0 +1,2 @@
+_base_: [../../datasets/cifar10_a0.5.yaml, ../../methods/stalebank.yaml, ../../locked/stalebank.yaml, ../../locked/stalebank__lr.yaml]
+experiment: {name: stalebank, group: cifar10_a0.5, method: stalebank}

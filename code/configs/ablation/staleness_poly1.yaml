@@ -1,0 +1,8 @@
+_base_: [../datasets/cifar10_a0.1.yaml, ../methods/stalebank.yaml, ../locked/stalebank.yaml, ../locked/stalebank__lr.yaml]
+experiment:
+  name: staleness_poly1
+  group: ablation_cifar10_a0.1
+  method: stalebank
+  ablation: {factor: staleness, value: poly1, default: poly0.5}
+strategy:
+  params: {staleness_form: poly, a: 1.0}

@@ -1,0 +1,16 @@
+# stage 2: femnist, server config locked on CIFAR-10, lr from the FEMNIST lr pilot
+_base_: [../../datasets/femnist.yaml, ../../methods/ca2fl.yaml]
+experiment: {name: ca2fl, group: main2_femnist, method: ca2fl}
+run: {max_sim_time_h: 12.0, eval_interval_h: 0.25, client_eval_every: 4, align_every: 0, log_steps: true}
+system:
+  include_download_time: true
+  deadline_s: 720.0
+  device_classes:
+  - {name: fast, compute_mult: 1.0, bandwidth_mbps: 10.0, down_bandwidth_mbps: 40.0, share: 0.3}
+  - {name: medium, compute_mult: 3.0, bandwidth_mbps: 5.0, down_bandwidth_mbps: 20.0, share: 0.5}
+  - {name: slow, compute_mult: 10.0, bandwidth_mbps: 1.0, down_bandwidth_mbps: 4.0, share: 0.2}
+compression: {ef_offload: true}
+strategy:
+  params: {server_lr: 1.0}
+client: {lr: 0.03}
+data: {femnist_writers: 100, val_size: 1500}

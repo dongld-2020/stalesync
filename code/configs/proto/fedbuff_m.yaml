@@ -1,0 +1,4 @@
+_base_: base.yaml
+experiment: {name: fedbuff_m, method: fedbuff_m}
+compression: {topk: 1.0}
+strategy: {name: fedbuff_m, params: {buffer_size: 5, server_lr: 0.5, server_momentum: 0.5, staleness_form: none}}

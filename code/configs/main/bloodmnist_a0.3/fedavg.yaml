@@ -1,0 +1,2 @@
+_base_: [../../datasets/bloodmnist_a0.3.yaml, ../../methods/fedavg.yaml, ../../locked/fedavg.yaml]
+experiment: {name: fedavg, group: bloodmnist_a0.3, method: fedavg}

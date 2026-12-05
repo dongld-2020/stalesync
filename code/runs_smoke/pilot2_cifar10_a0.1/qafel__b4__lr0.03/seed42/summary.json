@@ -1,0 +1,98 @@
+{
+ "stop_reason": "max_sim_time",
+ "diverged": false,
+ "sim_time_h": 0.5,
+ "wall_time_s": 108.0518696308136,
+ "server_steps": 67,
+ "uploads": 671,
+ "dispatches": 691,
+ "failed": 0,
+ "discarded": 0,
+ "bytes_up_mb": 3749.197067,
+ "bytes_down_mb": 24114.034956,
+ "final": {
+  "time_s": 1800.0,
+  "time_h": 0.5,
+  "version": 67,
+  "acc": 0.20189999043941498,
+  "loss": 2.187041997909546,
+  "bytes_up": 3749197067,
+  "bytes_down": 24114034956,
+  "uploads": 671,
+  "wall_s": 107.17,
+  "val_acc": 0.20479999482631683,
+  "val_loss": 2.1943202018737793,
+  "client_acc_mean": 0.20134500226297497,
+  "client_acc_worst10": 0.0,
+  "acc_medium": 0.20537284139792636,
+  "acc_fast": 0.21379266301805622,
+  "acc_slow": 0.17260391329297464
+ },
+ "best_acc": 0.20189999043941498,
+ "targets": {},
+ "staleness_hist": {
+  "0": 154,
+  "1": 275,
+  "2": 117,
+  "3": 34,
+  "4": 16,
+  "5": 10,
+  "6": 29,
+  "7": 13,
+  "8": 7,
+  "9": 5,
+  "10": 3,
+  "11": 3,
+  "12": 3,
+  "14": 1
+ },
+ "uploads_per_class": {
+  "fast": 238,
+  "medium": 354,
+  "slow": 79
+ },
+ "num_params": 11173962,
+ "model_mb": 44.695848,
+ "upload_mb_per_client": 5.587477,
+ "mode": "async",
+ "experiment": {
+  "name": "qafel__b4__lr0.03",
+  "group": "pilot2_cifar10_a0.1",
+  "method": "qafel",
+  "pilot": {
+   "method": "qafel",
+   "trial": "b4__lr0.03",
+   "server": {
+    "strategy": {
+     "name": "fedbuff",
+     "params": {
+      "buffer_size": 10,
+      "server_lr": 1.0,
+      "server_momentum": 0.0,
+      "staleness_form": "none"
+     }
+    },
+    "compression": {
+     "topk": 1.0,
+     "error_feedback": false,
+     "quant_bits": 4,
+     "downlink": {
+      "mode": "qafel",
+      "bits": 4
+     }
+    }
+   },
+   "lr": 0.03
+  }
+ },
+ "seed": 42,
+ "downlink": {
+  "mode": "qafel",
+  "topk": 1.0,
+  "bits": 4,
+  "dispatches": 691,
+  "dense_downloads": 382,
+  "mean_download_frac": 0.7807727677378171,
+  "mean_refresh_density": 1.0
+ }
+}

@@ -1,0 +1,15 @@
+# locked by analysis/select_best.py: trial b0.5_lr0.5__lr0.01, val_acc=0.4086 (mean of last 5 evals <= 12.0 h), group pilot2_cifar10_a0.1
+_base_: [../../datasets/cifar10_a0.1.yaml, ../../methods/fedbuff_m.yaml]
+experiment: {name: fedbuff_m, group: main2_cifar10_a0.1, method: fedbuff_m}
+run: {max_sim_time_h: 12.0, eval_interval_h: 0.25, client_eval_every: 4, align_every: 0, log_steps: true}
+system:
+  include_download_time: true
+  deadline_s: 720.0
+  device_classes:
+  - {name: fast, compute_mult: 1.0, bandwidth_mbps: 10.0, down_bandwidth_mbps: 40.0, share: 0.3}
+  - {name: medium, compute_mult: 3.0, bandwidth_mbps: 5.0, down_bandwidth_mbps: 20.0, share: 0.5}
+  - {name: slow, compute_mult: 10.0, bandwidth_mbps: 1.0, down_bandwidth_mbps: 4.0, share: 0.2}
+strategy:
+  params: {server_momentum: 0.5, server_lr: 0.5}
+client: {lr: 0.01}
+compression: {ef_offload: true}

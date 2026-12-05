@@ -1,0 +1,21 @@
+# numpy prototype (sklearn digits, small MLP) -- runs on CPU in seconds; NOT a paper experiment.
+experiment: {group: proto}
+data: {dataset: digits, num_clients: 50, alpha: 0.3, local_test_frac: 0.2, min_size: 8}
+model: {arch: mlp_np, hidden: 32}
+client: {local_epochs: 2, batch_size: 16, lr: 0.05}
+compression: {topk: 0.2, error_feedback: false, index_bytes: 4}
+system:
+  concurrency: 10
+  base_batch_time_s: 1.0
+  latency_s: 0.05
+  # bandwidths scaled down (Mbps) so that the 9.6 KB MLP upload costs seconds, mimicking the
+  # communication-dominated regime of ResNet-18 at 1-10 Mbps
+  device_classes:
+    - {name: fast,   compute_mult: 1.0,  bandwidth_mbps: 0.01,  share: 0.3}
+    - {name: medium, compute_mult: 3.0,  bandwidth_mbps: 0.005, share: 0.5}
+    - {name: slow,   compute_mult: 10.0, bandwidth_mbps: 0.001, share: 0.2}
+  over_selection: 0.3
+  deadline_s: null
+run: {max_sim_time_h: 3.0, eval_interval_h: 0.05, client_eval_every: 5, align_every: 5,
+      probe_size: 512, target_acc: [0.85, 0.9]}
+backend: {device: cpu}

@@ -1,0 +1,2 @@
+_base_: [../../datasets/femnist.yaml, ../../methods/fedavgm.yaml, ../../locked/fedavgm.yaml]
+experiment: {name: fedavgm, group: femnist, method: fedavgm}

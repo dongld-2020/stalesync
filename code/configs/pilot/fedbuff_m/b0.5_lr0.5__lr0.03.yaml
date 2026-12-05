@@ -1,0 +1,17 @@
+_base_: [../../datasets/cifar10_a0.1.yaml, ../../methods/fedbuff_m.yaml]
+experiment:
+  name: fedbuff_m__b0.5_lr0.5__lr0.03
+  group: pilot_cifar10_a0.1
+  method: fedbuff_m
+  pilot:
+    method: fedbuff_m
+    trial: b0.5_lr0.5__lr0.03
+    server:
+      strategy:
+        params: {server_momentum: 0.5, server_lr: 0.5}
+    lr: 0.03
+seed: 42
+run: {max_sim_time_h: 12.0, eval_interval_h: 0.25, client_eval_every: 0, align_every: 0, log_steps: false}
+strategy:
+  params: {server_momentum: 0.5, server_lr: 0.5}
+client: {lr: 0.03}

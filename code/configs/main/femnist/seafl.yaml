@@ -1,0 +1,2 @@
+_base_: [../../datasets/femnist.yaml, ../../methods/seafl.yaml, ../../locked/seafl.yaml]
+experiment: {name: seafl, group: femnist, method: seafl}

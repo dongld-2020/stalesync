@@ -1,0 +1,21 @@
+_base_: [../../proto/base.yaml]
+strategy:
+  name: ca2fl
+  params: {buffer_size: 5, server_lr: 0.1}
+compression: {topk: 1.0, error_feedback: false}
+data: {val_size: 150}
+experiment:
+  name: ca2fl__eta0.1__lr0.1
+  group: pilot_proto
+  method: ca2fl
+  pilot:
+    method: ca2fl
+    trial: eta0.1__lr0.1
+    server:
+      strategy:
+        params: {server_lr: 0.1}
+    lr: 0.1
+seed: 42
+run: {max_sim_time_h: 1.0, eval_interval_h: 0.05, client_eval_every: 0, align_every: 0, log_steps: false}
+client: {lr: 0.1}
+backend: {device: cpu}

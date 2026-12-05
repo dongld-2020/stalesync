@@ -1,0 +1,21 @@
+_base_: [../../proto/base.yaml]
+strategy:
+  name: selfdistillcore
+  params: {l_init: 0.5, l_final: 0.8, gamma: 0.01, weighting: samples}
+compression: {topk: 0.3, error_feedback: false}
+data: {val_size: 150}
+experiment:
+  name: selfdistillcore__lf0.8__lr0.01
+  group: pilot_proto
+  method: selfdistillcore
+  pilot:
+    method: selfdistillcore
+    trial: lf0.8__lr0.01
+    server:
+      strategy:
+        params: {l_final: 0.8}
+    lr: 0.01
+seed: 42
+run: {max_sim_time_h: 1.0, eval_interval_h: 0.05, client_eval_every: 0, align_every: 0, log_steps: false}
+client: {lr: 0.01}
+backend: {device: cpu}

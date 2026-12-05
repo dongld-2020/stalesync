@@ -1,0 +1,4 @@
+strategy:
+  name: fedavgm
+  params: {server_lr: 1.0, server_momentum: 0.9, weighting: samples}
+compression: {topk: 1.0, error_feedback: false}

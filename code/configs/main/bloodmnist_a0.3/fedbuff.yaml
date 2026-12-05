@@ -1,0 +1,2 @@
+_base_: [../../datasets/bloodmnist_a0.3.yaml, ../../methods/fedbuff.yaml, ../../locked/fedbuff.yaml]
+experiment: {name: fedbuff, group: bloodmnist_a0.3, method: fedbuff}

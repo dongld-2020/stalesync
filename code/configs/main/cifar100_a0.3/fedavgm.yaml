@@ -1,0 +1,2 @@
+_base_: [../../datasets/cifar100_a0.3.yaml, ../../methods/fedavgm.yaml, ../../locked/fedavgm.yaml, ../../locked/fedavgm__lr.yaml]
+experiment: {name: fedavgm, group: cifar100_a0.3, method: fedavgm}

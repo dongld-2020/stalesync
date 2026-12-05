@@ -1,0 +1,2 @@
+_base_: [../../datasets/cifar10_a0.1.yaml, ../../methods/fedasync.yaml, ../../locked/fedasync.yaml, ../../locked/fedasync__lr.yaml]
+experiment: {name: fedasync, group: cifar10_a0.1, method: fedasync}

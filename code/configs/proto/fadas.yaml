@@ -1,0 +1,5 @@
+_base_: base.yaml
+experiment: {name: fadas, method: fadas}
+compression: {topk: 1.0}
+strategy: {name: fadas, params: {buffer_size: 5, server_lr: 0.01, beta1: 0.9, beta2: 0.99, eps: 1.0e-8, tau_c: 1,
+                                 delay_adaptive: true}}

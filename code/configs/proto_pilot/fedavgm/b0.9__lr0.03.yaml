@@ -1,0 +1,21 @@
+_base_: [../../proto/base.yaml]
+strategy:
+  name: fedavgm
+  params: {server_lr: 1.0, server_momentum: 0.9, weighting: samples}
+compression: {topk: 1.0, error_feedback: false}
+data: {val_size: 150}
+experiment:
+  name: fedavgm__b0.9__lr0.03
+  group: pilot_proto
+  method: fedavgm
+  pilot:
+    method: fedavgm
+    trial: b0.9__lr0.03
+    server:
+      strategy:
+        params: {server_momentum: 0.9}
+    lr: 0.03
+seed: 42
+run: {max_sim_time_h: 1.0, eval_interval_h: 0.05, client_eval_every: 0, align_every: 0, log_steps: false}
+client: {lr: 0.03}
+backend: {device: cpu}

@@ -1,0 +1,4 @@
+strategy:
+  name: ca2fl
+  params: {buffer_size: 10, server_lr: 1.0}
+compression: {topk: 1.0, error_feedback: false}

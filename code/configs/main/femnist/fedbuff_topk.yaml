@@ -1,0 +1,2 @@
+_base_: [../../datasets/femnist.yaml, ../../methods/fedbuff_topk.yaml, ../../locked/fedbuff_topk.yaml]
+experiment: {name: fedbuff_topk, group: femnist, method: fedbuff_topk}

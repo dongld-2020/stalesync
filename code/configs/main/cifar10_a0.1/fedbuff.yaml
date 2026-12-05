@@ -1,0 +1,2 @@
+_base_: [../../datasets/cifar10_a0.1.yaml, ../../methods/fedbuff.yaml, ../../locked/fedbuff.yaml, ../../locked/fedbuff__lr.yaml]
+experiment: {name: fedbuff, group: cifar10_a0.1, method: fedbuff}

@@ -38,7 +38,7 @@ LR_GRID = [0.01, 0.03, 0.1]
 # residual at once (200 x 6.6 M params x 4 B = 5.3 GB; 500 writers would need 13 GB), whereas a
 # deployed client stores only its own residual (26 MB). How the methods behave as N grows is measured
 # separately on CIFAR-10 in the "clients" ablation (N = 50 / 200 / 500).
-FEMNIST_DATA = {"femnist_writers": 200, "val_size": 3000}
+FEMNIST_DATA = {"femnist_writers": 100, "val_size": 1500}
 RUN = {"max_sim_time_h": 12.0, "eval_interval_h": 0.25, "client_eval_every": 4, "align_every": 0, "log_steps": True}
 PILOT_RUN = {**RUN, "client_eval_every": 0, "log_steps": False}
 

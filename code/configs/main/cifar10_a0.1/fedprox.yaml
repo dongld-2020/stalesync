@@ -1,0 +1,2 @@
+_base_: [../../datasets/cifar10_a0.1.yaml, ../../methods/fedprox.yaml, ../../locked/fedprox.yaml, ../../locked/fedprox__lr.yaml]
+experiment: {name: fedprox, group: cifar10_a0.1, method: fedprox}

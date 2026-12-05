@@ -1,0 +1,6 @@
+_base_: ../base.yaml
+data: {dataset: cifar10, root: ./data, num_clients: 100, alpha: 0.5, local_test_frac: 0.2, min_size: 20, val_size: 5000}
+model: {arch: resnet18, norm: gn, gn_groups: 2}
+client: {local_epochs: 1, batch_size: 32, lr: 0.03, momentum: 0.0, weight_decay: 0.0005}
+system: {base_batch_time_s: 0.5, deadline_s: 600.0}
+run: {max_sim_time_h: 24.0}

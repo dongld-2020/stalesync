@@ -1,0 +1,6 @@
+# special case of the spec: a=0, quality off, K=100%, lambda=0  ==  FedBuff (server lr 1, no staleness weight)
+_base_: base.yaml
+experiment: {name: stalebank_as_fedbuff, method: stalebank}
+compression: {topk: 1.0}
+strategy: {name: stalebank, params: {buffer_size: 5, staleness_form: poly, a: 0.0, quality: "off",
+                                     l_init: 0.0, l_final: 0.0, gamma: 0.0}}

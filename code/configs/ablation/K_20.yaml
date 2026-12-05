@@ -1,0 +1,7 @@
+_base_: [../datasets/cifar10_a0.1.yaml, ../methods/stalebank.yaml, ../locked/stalebank.yaml, ../locked/stalebank__lr.yaml]
+experiment:
+  name: K_20
+  group: ablation_cifar10_a0.1
+  method: stalebank
+  ablation: {factor: K, value: '20', default: '35'}
+compression: {topk: 0.2}

@@ -1,0 +1,4 @@
+strategy:
+  name: selfdistillcore
+  params: {l_init: 0.5, l_final: 0.9, gamma: 0.01, weighting: samples}
+compression: {topk: 0.3, error_feedback: false}

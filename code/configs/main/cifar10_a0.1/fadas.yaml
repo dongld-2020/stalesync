@@ -1,0 +1,2 @@
+_base_: [../../datasets/cifar10_a0.1.yaml, ../../methods/fadas.yaml, ../../locked/fadas.yaml, ../../locked/fadas__lr.yaml]
+experiment: {name: fadas, group: cifar10_a0.1, method: fadas}

@@ -1,0 +1,23 @@
+_base_: [../../proto/base.yaml]
+strategy:
+  name: stalebank
+  params: {buffer_size: 5, staleness_form: poly, a: 0.5, b: 0.2, quality: lagged, retention: decoupled, l_init: 0.5,
+    l_final: 0.9, gamma: 0.01}
+compression: {topk: 0.35, error_feedback: false}
+data: {val_size: 150}
+experiment:
+  name: stalebank__K35_lf0.9__lr0.01
+  group: pilot_proto
+  method: stalebank
+  pilot:
+    method: stalebank
+    trial: K35_lf0.9__lr0.01
+    server:
+      compression: {topk: 0.35, error_feedback: false}
+      strategy:
+        params: {a: 0.5, l_final: 0.9}
+    lr: 0.01
+seed: 42
+run: {max_sim_time_h: 1.0, eval_interval_h: 0.05, client_eval_every: 0, align_every: 0, log_steps: false}
+client: {lr: 0.01}
+backend: {device: cpu}

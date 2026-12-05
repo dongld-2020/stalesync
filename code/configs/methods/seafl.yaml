@@ -1,0 +1,4 @@
+strategy:
+  name: seafl
+  params: {buffer_size: 10, alpha: 3.0, beta: 10.0, mu: 1.0, theta: 0.8, importance_ref: global_model}
+compression: {topk: 1.0, error_feedback: false}

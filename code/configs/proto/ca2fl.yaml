@@ -1,0 +1,4 @@
+_base_: base.yaml
+experiment: {name: ca2fl, method: ca2fl}
+compression: {topk: 1.0}
+strategy: {name: ca2fl, params: {buffer_size: 5, server_lr: 1.0}}

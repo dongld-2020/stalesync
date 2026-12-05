@@ -1,0 +1,13 @@
+# Python 3.11. Install torch/torchvision matching your CUDA first, e.g.
+#   pip install torch==2.3.1 torchvision==0.18.1 --index-url https://download.pytorch.org/whl/cu121
+torch==2.3.1
+torchvision==0.18.1
+medmnist==3.0.1
+numpy==1.26.4
+pandas==2.2.2
+matplotlib==3.8.4
+pyyaml==6.0.1
+scikit-learn==1.5.0   # numpy prototype only (sklearn digits)
+pytest==8.2.2
+# optional: only to read the TFF fed_emnist h5 files (FEMNIST source 2)
+h5py==3.11.0

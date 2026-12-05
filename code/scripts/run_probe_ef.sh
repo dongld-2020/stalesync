@@ -23,11 +23,19 @@ mkdir -p "$OUT/_stdout"
 exec 9>"$OUT/.probe_ef.lock"
 if ! flock -n 9; then echo "[probe] da co mot ban dang chay -> thoat"; exit 1; fi
 # can du VRAM trong truoc khi chay (EF giu phan du cua 100 client tren GPU)
-if command -v nvidia-smi >/dev/null && [[ -z "${DRY:-}" ]]; then
+# EF residuals luu o RAM (ef_offload) -> moi job can ~NEED_MIB VRAM trong. WAIT=1: tu cho GPU ranh.
+NEED_MIB=${NEED_MIB:-6000}
+gpu_ok() {
+  command -v nvidia-smi >/dev/null || return 0
   for g in $GPUS; do
     free=$(nvidia-smi -i "$g" --query-gpu=memory.free --format=csv,noheader,nounits | head -1)
-    need=$((9000 * JOBS_PER_GPU))
-    if (( free < need )); then echo "[probe] GPU $g chi con ${free} MiB trong, can ~${need} MiB -> dung"; exit 1; fi
+    (( free >= NEED_MIB * JOBS_PER_GPU )) || { echo "[probe] $(date +%H:%M) GPU $g con ${free} MiB, can ~$((NEED_MIB*JOBS_PER_GPU)) MiB"; return 1; }
+  done
+}
+if [[ -z "${DRY:-}" ]]; then
+  until gpu_ok; do
+    [[ -n "${WAIT:-}" ]] || { echo "[probe] dung (dat WAIT=1 de tu cho GPU ranh)"; exit 1; }
+    sleep 300
   done
 fi
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
@@ -35,13 +43,14 @@ SLOTS=(); for g in $GPUS; do for ((i=0;i<JOBS_PER_GPU;i++)); do SLOTS+=("$g"); d
 declare -A PID_OF; i=0
 for j in "${JOBS[@]}"; do
   IFS='|' read -r name cfg extra <<<"$j"
-  sets="--set experiment.group=$G --set experiment.name=$name --set run.log_steps=true"
+  sets="--set experiment.group=$G --set experiment.name=$name --set run.log_steps=true --set compression.ef_offload=true"
   for kv in $extra; do sets="$sets --set $kv"; done
   slot=$((i % ${#SLOTS[@]})); gpu=${SLOTS[$slot]}
   cmd="CUDA_VISIBLE_DEVICES=$gpu $PY run_experiment.py --config $cfg $sets --out-root $OUT --skip-existing --quiet"
   if [[ -n "${DRY:-}" ]]; then echo "$cmd"; i=$((i+1)); continue; fi
   [[ -n "${PID_OF[$slot]:-}" ]] && wait "${PID_OF[$slot]}"
-  sleep 20   # de run truoc cap phat xong bo nho
+  sleep 20
+  if [[ -n "${WAIT:-}" ]]; then until gpu_ok; do sleep 300; done; fi   # de run truoc cap phat xong bo nho
   bash -c "$cmd" > "$OUT/_stdout/probe__$name.log" 2>&1 &
   PID_OF[$slot]=$!; i=$((i+1))
 done

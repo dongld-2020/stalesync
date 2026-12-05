@@ -1,0 +1,21 @@
+_base_: [../../proto/base.yaml]
+strategy:
+  name: fedasync
+  params: {alpha: 0.4, staleness_form: poly, a: 0.5}
+compression: {topk: 1.0, error_feedback: false}
+data: {val_size: 150}
+experiment:
+  name: fedasync__alpha0.4__lr0.1
+  group: pilot_proto
+  method: fedasync
+  pilot:
+    method: fedasync
+    trial: alpha0.4__lr0.1
+    server:
+      strategy:
+        params: {alpha: 0.4}
+    lr: 0.1
+seed: 42
+run: {max_sim_time_h: 1.0, eval_interval_h: 0.05, client_eval_every: 0, align_every: 0, log_steps: false}
+client: {lr: 0.1}
+backend: {device: cpu}

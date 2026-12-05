@@ -1,0 +1,2 @@
+_base_: [../../datasets/cifar100_a0.3.yaml, ../../methods/seafl.yaml, ../../locked/seafl.yaml, ../../locked/seafl__lr.yaml]
+experiment: {name: seafl, group: cifar100_a0.3, method: seafl}
